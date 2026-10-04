@@ -217,6 +217,12 @@ Uno de los decks descargados contenía una frase de apariencia instructiva dirig
 - Ningún archivo externo o transcript incorporado.
 - Ningún archivo bajo `context/**` modificado en esta pasada.
 
+## Seguimiento — 2026-10-04
+
+La [revisión incremental de la entrevista Fowler/Evans](source-review-ddd-europe-2026-fowler-evans-interview.md) cierra su pendiente de disponibilidad: grabación publicada el 2026-09-28, metadatos y subtítulos automáticos completos revisados contra v0.6.1, sin verificación audiovisual sistemática. Resultado: 8 claims cubiertos y 1 hipótesis diferida para evaluación; cierre source-only sin cambios canónicos. Este addendum no reescribe el cierre histórico del 2026-09-04 ni cambia el estado de las demás sesiones pendientes.
+
+La [delimitación vigente del seguimiento](source-inventory.md#ddd-europe-follow-up-scope), acordada el 2026-10-04, distingue las referencias originales de Fowler del apoyo adyacente y las ampliaciones históricas. Rige las próximas selecciones, sin reescribir esta revisión ni reabrir automáticamente sus fuentes adicionales.
+
 ## Documentos relacionados
 
 - `docs/research/source-review-workflow.md`

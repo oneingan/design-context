@@ -178,8 +178,8 @@ Do not import:
 | Title | DDD Europe 2026 direct and adjacent source bundle |
 | Author/origin | DDD Europe speakers, conference program, official playlist, speaker material, and clearly separated adjacent publications |
 | Type | Conference source bundle |
-| Local input | Public pages, decks, videos, and subtitles inspected through temporary files only; reviewed on 2026-09-04 |
-| Status | source-only; partially canonicalized for v0.6.0 through existing glossary, principles, patterns, playbooks, and review docs |
+| Local input | Initial bundle reviewed through temporary files on 2026-09-04; interview metadata and complete automatic subtitles reviewed on 2026-10-04, with evidence preserved outside the repository/core pack. |
+| Status | source-only; partially canonicalized for v0.6.0; interview follow-up closed on 2026-10-04 with no canonical change. |
 | Primary framework role | Calibrate living domain modeling, knowledge provenance, honest context maps, probabilistic seams, interaction pivots, distributed uncertainty, and evidence by responsibility and risk. |
 
 High-level relevance:
@@ -190,10 +190,38 @@ High-level relevance:
 - interaction modes and carry-only-conclusions handoffs that remain subordinate to DDD
 - unknown outcomes, idempotent business intention, authority, reconciliation, and claim-shaped evidence
 
-Availability at release preparation:
+Availability at release preparation (2026-09-04):
 - direct recordings and decks used by the review remain listed with their evidence level in `docs/research/source-review-ddd-europe-2026.md`
-- the Eric Evans keynote, Evans/Fowler interview, and other named target recordings not available when the review closed remain pending
+- the Eric Evans keynote, Evans/Fowler interview, and other named target recordings were pending at that historical close
 - pending material does not authorize reconstructed claims or delay already supported, bounded changes
+
+Interview follow-up (2026-10-04):
+- `dde26-evans-fowler-interview`: [official recording](https://www.youtube.com/watch?v=fndU_B5rmPE), published on 2026-09-28; metadata and complete automatic English subtitles reviewed, without systematic audiovisual verification
+- [incremental review against v0.6.1](source-review-ddd-europe-2026-fowler-evans-interview.md): 8 covered claims, 1 needs benchmark; research-only closure with no canonical change
+- human-comprehension evaluation remains deferred; source locators, hashes, and evidence-retention details are in the review
+- the keynote and other pending sessions retain their status; their availability was not reaudited in this cut, and a speaker's account of the keynote does not replace its direct inspection
+
+#### DDD Europe follow-up scope
+
+Maintainer decision, **2026-10-04**: ongoing follow-up is limited to the six references named in [Fowler's June 16 fragment](https://martinfowler.com/fragments/2026-06-16.html). This governs future research selection, not the interpretation of historical reviews or accepted canonical changes. Selection origin is distinct from the A–D evidence levels in the original review.
+
+| Selection origin | Existing corpus | Treatment from this decision |
+|---|---|---|
+| Original Fowler references | Eric Evans keynote; Chelsea Troy; Violetta Pidvolotska; Kiran Prakash; Tom De Wolf; Evans/Fowler interview. | Active follow-up set. The interview review is closed; the other targets await new direct material. A speaker mention alone does not identify a particular session or recording. |
+| Adjacent material by those authors | Evans's 2025/2026 AI-component articles and Prakash's 2024 data-products article. | Retain as historical support, not as recordings of the conference talks or permission to follow new publications by those authors. |
+| Historical additional selections | Hermans; Model Expressions; Building Domain Memory; AI Co-Domain Expert; Collaborative Data Modeling; Testing DDD Building Blocks; multilingual ubiquitous language; the external Loosely Coupled panel. | Preserve sources, evidence limits and claim-to-change traceability; do not attribute their selection to Fowler or automatically reopen them. |
+
+The [September review](source-review-ddd-europe-2026.md#registro-de-fuentes) and [source-to-release audit](v0.6.1-source-to-release-audit.md#cierre-de-la-cadena-de-cambios-v060) remain historical records. This classification does not retrospectively assert that each earlier scope extension was explicitly authorized, nor does it invalidate its conclusions solely because it lay outside Fowler's list.
+
+Availability checkpoint from the preceding read-only inspection, **2026-10-04 12:13 UTC**:
+- the [official playlist](https://www.youtube.com/playlist?list=PLf9p-N3ltMTsP-VkU_Oj6_8HUM8-xRP1M) contained ten entries; the interview was the only recording located there from the active set
+- the official keynote page linked no recording; Troy and Pidvolotska still linked the already-reviewed decks, without a recording link
+- the registered Prakash and De Wolf profiles supplied no session or recording links; their precise session artifacts remain unresolved
+- this was a bounded check of the playlist and registered pages, not proof of absence elsewhere; linked decks were not re-downloaded or checked for content changes
+
+Follow-up is **waiting for new direct material**, not an instruction to expand into other available videos. New material for an active reference may justify a separate incremental review after its identity is checked. Any additional source, thematic selection, or reopening of a historical addition requires a concrete design question, an affected capability or canonical home, and an explicit maintainer scope decision. Chris Simon remains an unapproved candidate for a separate selection, not an active task. The human-comprehension evaluation remains deferred and separately authorized if pursued.
+
+Fowler is a discovery and prioritization input, not canonical authority or a permanent ban on independent selection. No canonical, manifest, ADR, benchmark or release change follows from this scope decision.
 
 Do not import:
 - every LLM conversation as a DDD bounded context
