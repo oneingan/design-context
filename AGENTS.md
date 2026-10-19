@@ -18,6 +18,8 @@ Choose files by:
 - **scope**: repo-wide, bounded context, pattern, playbook
 - **change surface**: principles before patterns, patterns before playbooks, playbooks before review checklists
 
+For implementation, review, or validation of a change, use the [proportionate verification policy](context/playbooks/11-agent-ready-repository-playbook.md#7-calibrate-validation-without-weakening-acceptance). That section covers check selection, widening, evidence reuse, and stopping; routine changes do not require loading the whole repository-setup workflow.
+
 ## Hard rules
 
 - Prefer **maps, manifests, summaries, ADRs, and checklists** over long narrative documents.

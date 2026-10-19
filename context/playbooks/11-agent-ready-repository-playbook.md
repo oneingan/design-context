@@ -4,13 +4,15 @@
 
 - Make the repository itself the agent's reliable source of truth for applying domain-design guidance.
 - Keep agent entrypoints short and map-like; put detail in discoverable docs.
-- Provide explicit work and interaction contracts, cheap validation, isolated workspaces, and observable evidence.
+- Default to the narrowest sufficient verification; widen for obligations, uncovered risks, or uncertainty, not activity alone.
+- Preserve explicit work contracts, isolated workspaces, and observable acceptance evidence.
 - Convert repeated agent failures into docs, schemas, checks, or tooling.
 - Keep vendor tools, secrets, permissions, and runtime protocols at the edges.
 
 ## Use this when
 
 - preparing a consumer repo to use this framework
+- choosing verification for a routine change or calibrating excessive or insufficient checks
 - improving a repo where agents miss context, break conventions, or need frequent steering
 - designing autonomous or semi-autonomous issue/PR workflows that support design and implementation work
 - reviewing whether a repo can support concurrent agent work safely
@@ -111,14 +113,25 @@ Prefer:
 - explicit checkpoints before moving to the next slice
 - parallel work only when files, state, and dependencies do not overlap
 
-### 7. Provide cheap, repeatable validation
+### 7. Calibrate validation without weakening acceptance
 
-Give agents a small validation ladder:
-1. targeted check for the changed area
-2. broader local gate before handoff
-3. CI or release gate when relevant
+**Default to the narrowest verification that supports the accepted behavior and satisfies required gates.** For extra verification, identify the obligation, uncovered risk, or uncertainty it resolves; more activity alone is not evidence. Use the [evidence-scope guidance](03-workflow-and-state-modeling-playbook.md#10-choose-evidence-scope-by-claim) to judge responsibility, boundary, risk, and needed confidence.
 
-Make checks fast and failures actionable. Use a separate verification pass against relevant standards and anti-patterns before handing off generated code.
+| Situation | Next action |
+|---|---|
+| Current evidence covers acceptance and all gates required for this handoff | Reuse it, hand off, and stop verification. |
+| A required behavior or risk is not observed by existing checks | Add or run the narrowest check that can provide the missing evidence. |
+| Shared code, dependencies, or contracts changed, or impact is unclear | Inspect the affected surface and widen checks as needed; unknown reach is not evidence of isolation. |
+| Relevant evidence was invalidated, or policy requires a fresh gate run | Rerun affected or required checks, not unrelated suites by default. |
+| A required gate is blocked or failed, or attempts repeat without progress | Keep acceptance blocked; make a bounded correction or an explicit recovery handoff. |
+
+Make checks fast and failures actionable. Do not waive required safety, integration, CI, or release checks to save time. A blocked or unexecuted required check remains visible; it is not a pass. This default does not override repository-owned acceptance policy.
+
+Reuse only traceable evidence whose relevant code, inputs, dependencies, environment, and acceptance obligations remain valid. Do not repeat checks solely to create another proof packet. A separate verification pass against standards and anti-patterns is warranted when a relevant concern remains uncovered, not automatically after every change.
+
+Use scope and acceptance criteria already present in the request or work contract; routine check selection needs no standalone validation plan or extra approval. Record material gaps or non-obvious widening in the existing work item or handoff, not a new artifact for each check.
+
+Tests should check accepted behavior rather than merely restate the implementation. Passing checks or a model's self-report cannot settle unresolved domain meaning; retain accountable human judgment for semantic acceptance.
 
 Guides such as maps, specs, ADRs, examples, and work contracts steer before action. Sensors such as tests, linters, type or schema checks, structural rules, and review packets enable correction afterward. Prefer cheap computational sensors for frequent checks and reserve inferential sensors for semantic review where their cost, noise, and trust fit.
 
@@ -158,7 +171,7 @@ Knowledge map: <path>
 Work contract: <path or missing>
 Interaction charter: <scope, vocabulary, mode, constraints, expected handoff>
 Mode handoff: <decisions and rationale, constraints, evidence, open questions, next mode>
-Validation ladder: <commands>
+Validation ladder: <checks, widening triggers, required acceptance gates>
 Isolation story: <workspace/resource rules>
 Agent-ready brief: <current behavior, desired behavior, acceptance criteria, out of scope>
 Evidence required: <proof surfaces>
@@ -175,7 +188,7 @@ Open gaps: <missing docs/checks/tools>
 - Does each focused interaction declare one mode without treating its scope as a bounded context?
 - Do pivots carry decisions, rationale, constraints, evidence, and open questions rather than the transcript?
 - Does unresolved model or trade-off authority remain with an accountable human?
-- Are validation and evidence requirements explicit?
+- Are validation scope, widening triggers, evidence validity, and required acceptance gates explicit?
 - Is larger work split into independently testable slices where possible?
 - Can concurrent agent work run without resource cross-talk?
 - Are secrets, permissions, and vendor protocols kept at the edge?

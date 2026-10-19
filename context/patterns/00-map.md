@@ -19,7 +19,7 @@ Read:
 1. `context/patterns/03-error-and-edge-translation-patterns.md`
 2. `context/principles/05-errors-and-edge-responsibilities.md`
 
-### If you are comparing agent work orchestration choices
+### If you are comparing agent work, completion, or evidence policies
 Read:
 1. `context/patterns/04-agent-work-orchestration-patterns.md`
 2. `context/playbooks/11-agent-ready-repository-playbook.md`
@@ -33,7 +33,7 @@ Read:
 - `03-error-and-edge-translation-patterns.md`
   - recurring ways to classify failures and isolate edge concerns
 - `04-agent-work-orchestration-patterns.md`
-  - recurring ways to coordinate agent work, isolation, evidence, and recovery
+  - recurring ways to coordinate agent work, isolation, acceptance evidence, completion, and recovery
 
 ## Directory rules
 

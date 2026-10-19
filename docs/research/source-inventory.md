@@ -261,6 +261,30 @@ Do not import:
 | Primary framework role | Calibrate context engineering, agent-operability, feedback sensors, sandboxing, durability, tooling-edge discipline, and AI cognitive-debt guidance. |
 | Do not import | Radar ring placement as proof, vendor/tool choices as core policy, source prose, screenshots, or fashionable terms without vocabulary review. |
 
+### `agent-work-proportionality`
+
+| Field | Value |
+|---|---|
+| Title | Proportionate agent work and verification source bundle |
+| Author/origin | Anthropic documentation; Naresh Jain and Birgitta Böckeler on martinfowler.com; Armin Ronacher; Earendil; Peter Steinberger's blog |
+| Type | Vendor documentation, practitioner articles, and a small comparative experiment |
+| Local input | Public pages read on 2026-10-19; individual URLs, dates, locators, evidence types and limitations in `docs/research/source-review-agent-work-proportionality.md` |
+| Status | source-only; portable claims partially canonicalized through existing agent-operability docs; model-specific guidance remains research-only |
+| Primary framework role | Calibrate validation cadence, evidence reuse, outcome-based completion and time to acceptance without weakening design or acceptance guarantees. |
+
+High-level relevance:
+- distinguish construction feedback from acceptance evidence
+- investigate redundant verification without removing mandatory gates
+- stop completed or stalled work without speculative scope expansion
+- preserve structural quality as a separate concern from passing tests
+- assess latency together with acceptance, rework and review burden
+
+Do not import:
+- standalone tweets, private conversations, raw articles or vendor marketing claims as canonical policy
+- model names, reasoning presets, tool bans, fixed budgets or test-count/LOC targets
+- exploratory measurements as universal speedups or proof that newer models are worse
+- fewer checks as permission to weaken acceptance criteria, safety controls or human judgment
+
 ## Use rules
 
 - Use source ids in research notes and gap analyses.

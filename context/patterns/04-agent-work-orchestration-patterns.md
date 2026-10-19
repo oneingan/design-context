@@ -2,7 +2,7 @@
 
 ## Summary
 
-- Agent work becomes safer when work state, interaction mode, isolation, runner boundaries, and proof surfaces are explicit.
+- Agent work becomes safer when work state, interaction mode, isolation, runner boundaries, completion, and proof surfaces are explicit.
 - These reusable shapes help compare orchestration without prescribing a tracker, provider, or runtime.
 - Apply them when orchestration improves domain modeling, boundaries, workflows, contracts, persistence edges, review, or evolution.
 - Keep orchestration policy in repo-owned artifacts and tool integrations at the edges.
@@ -123,10 +123,10 @@ Reviewers need confidence without replaying the entire agent session.
 
 ### Shape
 
-- require evidence appropriate to the change
-- attach or link tests, logs, screenshots, metrics, traces, or PR review notes
+- require evidence that supports the change's acceptance criteria
+- link relevant tests, logs, screenshots, metrics, traces, or review notes to the work item or PR
 - include reproduction-before and validation-after evidence when fixing bugs
-- keep evidence tied to the work item or PR
+- reuse still-valid evidence rather than regenerate it; apply the playbook's validation and evidence-validity rules
 
 ### Benefits
 
@@ -135,7 +135,7 @@ Reviewers need confidence without replaying the entire agent session.
 
 ### Risks
 
-- evidence can become performative if acceptance criteria are vague
+- redundant artifacts can become performative, and stale evidence can falsely imply acceptance
 - large artifacts need retention and privacy rules
 
 ## Pattern 6: Continuation and Recovery Loop
@@ -147,9 +147,11 @@ Agent work may take many turns, stall, fail, or need retries.
 ### Shape
 
 - distinguish normal continuation from failure retry
+- define completion against the agreed outcome and acceptance criteria, not activity or resource consumption
 - define stall, timeout, blocked, cancelled, and terminal outcomes
-- use bounded retries or explicit human handoff
+- use repo-owned retry or effort bounds; reassess or hand off when attempts repeat without new evidence or progress
 - preserve resumable state, decisions, validation evidence, and recovery notes
+- at a limit, report unfinished work and blockers rather than claiming success or silently expanding the budget
 
 ### Benefits
 
@@ -191,11 +193,11 @@ A work item is large enough that one agent run or one PR may hide unfinished beh
 
 ### Shape
 
-- split work by observable user, workflow, or integration outcome
-- keep each slice independently testable where possible
+- split work by independently testable user, workflow, or integration outcome where possible
 - separate foundation work only when it unlocks multiple slices
 - mark parallel slices only when they do not share files, state, or ordering dependencies
-- validate at checkpoints before expanding scope
+- validate required acceptance at checkpoints before expanding scope
+- stop a completed slice; propose follow-on work separately instead of adding speculative scope
 
 ### Benefits
 

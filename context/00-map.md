@@ -33,6 +33,13 @@ Read:
 4. `docs/adr/0006-agent-operability-boundary.md` if scope or tool boundary trade-offs matter
 5. `docs/adr/0007-agent-enable-domain-design.md` if agent guidance risks becoming disconnected from domain design
 
+### Choose verification for a change
+Read:
+1. [Agent-ready playbook §7](playbooks/11-agent-ready-repository-playbook.md#7-calibrate-validation-without-weakening-acceptance) for sufficient checks, widening, reuse, and stopping
+2. `context/playbooks/03-workflow-and-state-modeling-playbook.md` §10 if the evidence claim itself is unclear
+
+Load the relevant section, not the whole repository-setup workflow, for routine check selection.
+
 ### Compare reusable design shapes
 Read:
 1. `context/patterns/00-map.md`

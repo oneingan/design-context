@@ -84,11 +84,11 @@ entries:
   - path: context/review/06-agent-operability-checklist.md
     title: Agent Operability Checklist
     canonical: true
-    summary: Evaluates whether a repository is ready for safe, observable agent work.
+    summary: Evaluates safe, observable agent work with proportionate validation and explicit acceptance.
     load_when:
       - auditing agent readiness
       - reviewing autonomous or semi-autonomous agent workflows
-      - diagnosing repeated agent failures
+      - diagnosing repeated agent failures or redundant verification
     tags:
       - review
       - agent-operability

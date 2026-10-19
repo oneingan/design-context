@@ -10,6 +10,8 @@
 - The Thoughtworks Radar Vol. 34 pass added small distribution, sandboxing, durability, edge-adapter, and collaboration-metric refinements.
 - The Lattice framework pass added small orientation, design-checkpoint, verification-pass, and feedback-routing refinements.
 - The DDD Europe 2026 pass added explicit domain-model ontology, collaborative discovery, honest map views, probabilistic seams, interaction pivots, distributed uncertainty, and claim-shaped evidence.
+- The agent-work proportionality pass qualified mandatory extra verification, preserved acceptance gates, and clarified evidence validity and outcome-based stopping.
+- Its second pass made that policy discoverable for routine work and explicit as a default, with protected executable fixtures and no demonstrated speedup.
 - Changes were intentionally small and applied to existing canonical docs.
 - No new canonical files, maps, or manifests were needed.
 
@@ -25,6 +27,9 @@
 - `docs/research/source-review-ddd-europe-2026.md`
 - `docs/research/v0.6.0-implementation-brief.md`
 - `docs/research/v0.6.0-behavioral-baseline.md`
+- `docs/research/source-review-agent-work-proportionality.md`
+- `docs/research/agent-work-proportionality-evaluation.md`
+- `docs/research/agent-work-proportionality-second-pass.md`
 
 ## Accepted changes
 
@@ -59,6 +64,10 @@
 | `src-prop-027` | Exploration, brainstorming, decision, and implementation need distinct behavior and a bounded handoff at pivots. | pattern 04; playbook 11; `context/review/06-agent-operability-checklist.md` | Added interaction charters, explicit modes, clean pivots, carry-only-conclusions handoffs, and accountable-human gates. | Low | Charters remain subordinate to briefs/ADRs and do not form a second design core. |
 | `src-prop-028` | A timeout may leave an effect unknown; retries must preserve one business intention and converge through named authority and reconciliation. | principles 04/05; playbooks 03/09; `context/review/02-architecture-review-checklist.md` | Separated rejection, confirmed failure, and unknown outcome; located retry/backoff at edges and intention/consequence in the domain. | Low | Prevents edge symptoms and idempotency keys from defining business meaning. |
 | `src-prop-029` | Evidence scope should follow responsibility, boundary, risk, and needed confidence rather than a universal test taxonomy. | `context/playbooks/03-workflow-and-state-modeling-playbook.md`; `context/review/02-architecture-review-checklist.md` | Added claim-shaped test selection and separated mechanical checks from human semantic judgment. | Low | No test pyramid, ratio, framework, or provider entered the core. |
+| `src-prop-030` | `awp-01/02`: construction feedback and acceptance evidence have different purposes; extra verification should address uncovered uncertainty. | playbook 11 §7; checklist 06 | Qualified the unconditional mechanism from `src-prop-020`; preserved agreed acceptance criteria, required gates and human semantic judgment, and made evidence validity explicit. | Medium | No agent-owned waiver or stale-evidence shortcut; source review and bounded pilot recorded separately. |
+| `src-prop-031` | `awp-02/03`: proof packets can reuse valid evidence and continuation needs outcome and progress bounds. | pattern 04, patterns 5/6/8 | Tightened traceable proof, completion, stalled-work handoff and stopping before speculative expansion. | Low | Existing patterns only; no fixed budgets, new workflow states or mandatory artifact per edit. |
+| `src-prop-032` | `awp-06`: evaluate time to an accepted result alongside rework and review burden. | checklist 06; nearest maps/manifests | Refined existing metrics and retrieval hints for validation calibration and completion. | Low | No claim of measured productivity improvement; actual consumer runtime and rework evaluation remain deferred. |
+| `src-prop-033` | Second-pass audit of `awp-01/02`: ordinary implementation needs a visible default and reasons to widen verification. | `AGENTS.md`; `context/00-map.md`; playbook 11; checklist 06; playbooks manifest | Added direct navigation and a compact decision table; unknown impact triggers investigation, while sufficient evidence ends verification without another plan or approval. | Medium | E1–E3 executed in isolated synthetic consumers with identical effective prompts/tools: correct local acceptance and blocked integration, improved retrieval but no demonstrated speedup. No mandatory gate was relaxed. |
 
 ## Rejected or deferred changes
 
@@ -81,11 +90,11 @@ The fixed B1-B6 repetition against the v0.6.0 candidate found no score or output
 
 ## Manifest impact
 
-None. Existing canonical docs were updated in place and no canonical files were added, removed, or renamed.
+Earlier passes updated existing canonical docs in place without new canonical paths. The 2026-10-19 proportionality pass also updated summaries/load hints in the patterns, playbooks and review maps/manifests. The second pass adds a route from `AGENTS.md` and the main context map plus a routine-verification load hint. No canonical files were added, removed or renamed; the project manifest's structure and the vendoring boundary remain unchanged.
 
 ## ADR impact
 
-No ADR needed. The changes do not alter repository structure, naming policy, vendoring policy, or review policy meaning; they tighten existing modeling, review, and naming guidance.
+No new ADR needed. Repository structure, naming, vendoring and acceptance authority remain unchanged. The proportionality pass qualifies the verification mechanism recorded in `src-prop-020` under ADRs 0006/0007 and existing claim-shaped evidence guidance; it does not relax required acceptance criteria or repository gates. The historical proposal remains above rather than being silently rewritten.
 
 ## Related docs
 

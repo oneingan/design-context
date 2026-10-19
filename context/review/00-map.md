@@ -28,7 +28,7 @@ Read:
 2. `context/playbooks/08-business-event-discovery-and-event-catalog-playbook.md`
 3. `context/playbooks/10-cross-context-contract-and-anti-corruption-playbook.md`
 
-### For agent-operability review
+### For agent-operability or validation-overhead review
 Read:
 1. `context/review/06-agent-operability-checklist.md`
 2. `context/playbooks/11-agent-ready-repository-playbook.md`
@@ -47,7 +47,7 @@ Read:
 - `05-event-and-contract-artifact-checklist.md`
   - evaluates event catalogs, trust-boundary notes, and cross-context contract artifacts
 - `06-agent-operability-checklist.md`
-  - evaluates whether a repository is ready for safe, observable agent work
+  - evaluates safe, observable agent work with proportionate validation and explicit acceptance
 
 ## Directory rules
 

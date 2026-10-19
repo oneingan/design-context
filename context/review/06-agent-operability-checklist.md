@@ -45,7 +45,7 @@
 - [ ] agent-ready briefs describe behavior and acceptance criteria, not fragile implementation steps
 - [ ] briefs include current behavior, desired behavior, scope boundaries, and expected evidence
 - [ ] escalation rules distinguish missing permission, missing context, conflicting sources, and judgment calls
-- [ ] long-running work has a plan, checkpoint, resumable state, or handoff artifact
+- [ ] long-running work has completion criteria, bounded effort, and a checkpoint, resumable state, or handoff artifact
 - [ ] non-trivial implementation has pre-code checkpoints for capabilities, responsibilities, interactions, or contracts
 
 ### Interaction modes and handoffs
@@ -60,10 +60,10 @@
 
 ### Validation and guardrails
 
-- [ ] local validation commands are documented and runnable by agents
-- [ ] checks are cheap enough to run during iteration
-- [ ] failures produce actionable messages where practical
-- [ ] generated code is checked in a separate verification pass against relevant standards and anti-patterns
+- [ ] local validation commands, widening triggers, and required acceptance gates are documented and runnable by agents
+- [ ] checks use the narrowest sufficient scope; widening traces to an obligation, uncovered risk, or uncertainty rather than activity alone
+- [ ] failures produce actionable messages where practical; blocked or unexecuted required gates are not treated as passed
+- [ ] unclear impact is investigated rather than treated as isolation, while sufficient valid evidence ends verification without a mandatory extra pass
 - [ ] architecture, naming, schema, or lint invariants are enforced mechanically when they matter
 
 ### Guides, sensors, and harnessability
@@ -84,17 +84,17 @@
 
 ### Observability and proof of work
 
-- [ ] expected evidence is defined by task type
+- [ ] expected evidence supports acceptance criteria rather than a model's self-report or an artifact count
 - [ ] bug fixes include reproduction-before and validation-after evidence when possible
 - [ ] logs, metrics, screenshots, videos, traces, or PR notes are reachable to reviewers
-- [ ] evidence is tied to the work item or PR rather than hidden in an agent session
-- [ ] agent adoption metrics include acceptance, failed checks, rework, or review burden rather than throughput alone
+- [ ] evidence is traceable to the work item or PR, with validity checked before reuse under the playbook's policy
+- [ ] agent adoption metrics include time to an accepted result, failed checks, rework, and review burden rather than throughput or token count alone
 
 ### Edge adapters and operational failures
 
 - [ ] issue trackers, agent runners, browser automation, and vendor APIs are treated as edge adapters
 - [ ] simpler CLIs or scripts were considered before protocol-heavy adapters when governance does not require them
-- [ ] retries, timeouts, cancellation, and stalled-run behavior are explicit for long-running work
+- [ ] completion, retries, timeouts, cancellation, and stalled-run handoffs are explicit; repeated activity without progress does not justify unbounded work
 - [ ] resumable state and idempotent recovery are defined where failed retries could duplicate work
 - [ ] user-input or approval requests cannot leave background work stalled indefinitely
 - [ ] vendor-specific failures are translated into stable operational categories before they shape core policy

@@ -143,7 +143,7 @@ The repository now includes:
 
 ## Release status
 
-- current release, making accountable acceptance of consequential recovery policies explicit and distinct from factual authority and operational ownership: **v0.6.1 — Explicit Policy Acceptance**
-- prior release tags: `v0.3.0`, `v0.4.0`, `v0.5.0`, `v0.6.0`
+- current release, making proportionate verification the default while preserving required gates and accountable acceptance: **v0.6.2 — Proportionate Agent Verification**
+- prior release tags: `v0.3.0`, `v0.4.0`, `v0.5.0`, `v0.6.0`, `v0.6.1`
 - earlier changelog milestones: `v0.1.0`, `v0.2.0`
 - changelog: `CHANGELOG.md`

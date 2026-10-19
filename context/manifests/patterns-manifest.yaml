@@ -52,10 +52,10 @@ entries:
   - path: context/patterns/04-agent-work-orchestration-patterns.md
     title: Agent Work Orchestration Patterns
     canonical: true
-    summary: Reusable ways to coordinate agent work, isolation, evidence, and recovery.
+    summary: Reusable ways to coordinate agent work, isolation, acceptance evidence, completion, and recovery.
     load_when:
       - comparing agent orchestration choices
-      - designing task-driven agent workflows
+      - designing task-driven agent workflows with completion and progress bounds
       - reviewing agent workspace and runner boundaries
     tags:
       - patterns

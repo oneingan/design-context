@@ -170,10 +170,11 @@ entries:
   - path: context/playbooks/11-agent-ready-repository-playbook.md
     title: Agent-Ready Repository Playbook
     canonical: true
-    summary: Guides preparation of consumer repositories for agent-operable work.
+    summary: Guides agent-operable repositories and validation calibration without weakening acceptance.
     load_when:
       - preparing a repo for agent work
-      - improving agent reliability in a consumer repo
+      - selecting sufficient verification for routine or cross-boundary changes
+      - improving agent reliability or calibrating validation in a consumer repo
       - designing issue or PR workflows for agents
     tags:
       - playbook

@@ -50,7 +50,7 @@ Read:
 1. `context/playbooks/07-persistence-and-mapping-boundaries-playbook.md`
 2. `context/principles/10-serialization-persistence-and-data-ownership.md`
 
-### If you need to make a repo agent-ready
+### If you need to make a repo agent-ready or calibrate its validation
 Read:
 1. `context/playbooks/11-agent-ready-repository-playbook.md`
 2. `context/patterns/04-agent-work-orchestration-patterns.md`
@@ -84,7 +84,7 @@ Read:
 - `10-cross-context-contract-and-anti-corruption-playbook.md`
   - how to document contracts, ownership, and translation seams between contexts
 - `11-agent-ready-repository-playbook.md`
-  - how to prepare consumer repositories for agent-operable work
+  - how to prepare consumer repositories for agent work and calibrate validation without weakening acceptance
 
 ## Directory rules
 
