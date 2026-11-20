@@ -36,7 +36,7 @@ Read:
 ### Choose verification for a change
 Read:
 1. [Agent-ready playbook §7](playbooks/11-agent-ready-repository-playbook.md#7-calibrate-validation-without-weakening-acceptance) for sufficient checks, widening, reuse, and stopping
-2. `context/playbooks/03-workflow-and-state-modeling-playbook.md` §10 if the evidence claim itself is unclear
+2. [Workflow playbook §10](playbooks/03-workflow-and-state-modeling-playbook.md#10-choose-evidence-scope-by-claim) if the evidence claim itself is unclear
 
 Load the relevant section, not the whole repository-setup workflow, for routine check selection.
 
@@ -96,46 +96,22 @@ For reviews, start with the review checklist layer. Load principle or playbook d
 ## Areas
 
 ### `principles/`
-Canonical rules and stable design tenets.
-
-Entry docs:
-- `context/principles/00-map.md`
-- `context/manifests/principles-manifest.yaml`
+Canonical design rules: [`context/principles/00-map.md`](principles/00-map.md) and [principles manifest](manifests/principles-manifest.yaml).
 
 ### `patterns/`
-Reusable structures and comparative solution shapes.
-
-Entry docs:
-- `context/patterns/00-map.md`
-- `context/manifests/patterns-manifest.yaml`
+Reusable structures and trade-offs: [`context/patterns/00-map.md`](patterns/00-map.md) and [patterns manifest](manifests/patterns-manifest.yaml).
 
 ### `glossary/`
-Vocabulary and naming guidance.
-
-Entry docs:
-- `context/glossary/00-map.md`
-- `context/manifests/glossary-manifest.yaml`
+Vocabulary and naming: [`context/glossary/00-map.md`](glossary/00-map.md) and [glossary manifest](manifests/glossary-manifest.yaml).
 
 ### `playbooks/`
-Task-oriented guidance.
-
-Entry docs:
-- `context/playbooks/00-map.md`
-- `context/manifests/playbooks-manifest.yaml`
+Task procedures: [`context/playbooks/00-map.md`](playbooks/00-map.md) and [playbooks manifest](manifests/playbooks-manifest.yaml).
 
 ### `review/`
-Checklists and quality gates.
-
-Entry docs:
-- `context/review/00-map.md`
-- `context/manifests/review-manifest.yaml`
+Checklists and quality gates: [`context/review/00-map.md`](review/00-map.md) and [review manifest](manifests/review-manifest.yaml).
 
 ### `manifests/`
-Machine-readable retrieval metadata.
-
-Current entry docs:
-- `context/manifests/README.md`
-- `context/manifests/project-manifest.yaml`
+Machine-readable retrieval metadata: [manifest guide](manifests/README.md) and [project manifest](manifests/project-manifest.yaml).
 
 ## Authoring rules for this directory
 

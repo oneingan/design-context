@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
@@ -27,16 +28,6 @@ reference_link = re.compile(r"^[ \t]*\[[^\]]+\]:[ \t]+(\S+)", re.MULTILINE)
 heading = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.MULTILINE)
 
 
-def markdown_files() -> list[Path]:
-    files: list[Path] = []
-    for path in root.rglob("*.md"):
-        rel_parts = path.relative_to(root).parts
-        if any(part in skip_dirs for part in rel_parts):
-            continue
-        files.append(path)
-    return sorted(files)
-
-
 def slugify(text: str) -> str:
     text = re.sub(r"<[^>]+>", "", text)
     text = re.sub(r"[`*_~]", "", text)
@@ -47,6 +38,7 @@ def slugify(text: str) -> str:
     return text.strip("-")
 
 
+@lru_cache(maxsize=None)
 def anchors_for(path: Path) -> set[str]:
     text = path.read_text(encoding="utf-8", errors="replace")
     anchors: set[str] = set()
@@ -62,63 +54,48 @@ def anchors_for(path: Path) -> set[str]:
 
 
 def is_external(href: str) -> bool:
-    parsed = urlparse(href)
-    return parsed.scheme.lower() in external_schemes
+    return urlparse(href).scheme.lower() in external_schemes
 
 
-def target_for(source: Path, href: str) -> tuple[Path | None, str | None, str | None]:
-    href = href.strip().strip("<>")
-    if not href or is_external(href):
-        return None, None, None
-
-    path_part, sep, fragment = href.partition("#")
-    path_part = path_part.split("?", 1)[0]
-    fragment = unquote(fragment) if sep else None
-
-    if not path_part:
-        return source, fragment, None
-
-    decoded = unquote(path_part)
-    raw_target = (root / decoded.lstrip("/")) if decoded.startswith("/") else (source.parent / decoded)
-    target = raw_target.resolve()
-
-    try:
-        target.relative_to(root)
-    except ValueError:
-        return target, fragment, "points outside the repository"
-
-    return target, fragment, None
+def target_for(source: Path, href: str) -> tuple[Path, str]:
+    path, _, fragment = href.partition("#")
+    path = unquote(path.split("?", 1)[0])
+    target = source
+    if path:
+        base = root if path.startswith("/") else source.parent
+        target = (base / path.lstrip("/")).resolve()
+    return target, unquote(fragment)
 
 
 failures: list[str] = []
-anchor_cache: dict[Path, set[str]] = {}
 checked = 0
 
-for source in markdown_files():
+sources = (p for p in root.rglob("*.md") if skip_dirs.isdisjoint(p.relative_to(root).parts))
+for source in sorted(sources):
     rel_source = source.relative_to(root)
     text = source.read_text(encoding="utf-8", errors="replace")
-    links = [m.group(1) for m in inline_link.finditer(text)]
-    links += [m.group(1) for m in reference_link.finditer(text)]
-
-    for href in links:
-        href = href.strip()
+    for href in inline_link.findall(text) + reference_link.findall(text):
+        # Check the raw destination first: stripping a stray '>' can hide an invalid host.
         if is_external(href):
             continue
-        target, fragment, error = target_for(source, href)
-        if target is None:
+        link = href.strip("<>")
+        if not link or (link != href and is_external(link)):
             continue
+
+        target, fragment = target_for(source, link)
         checked += 1
-        if error:
-            failures.append(f"{rel_source}: link {href!r} {error}: {target}")
+        try:
+            rel_target = target.relative_to(root)
+        except ValueError:
+            failures.append(f"{rel_source}: link {href!r} points outside the repository: {target}")
             continue
         if not target.exists():
-            failures.append(f"{rel_source}: link {href!r} references missing path: {target.relative_to(root) if root in target.parents else target}")
-            continue
-        if fragment and target.suffix.lower() == ".md":
-            anchors = anchor_cache.setdefault(target, anchors_for(target))
+            failures.append(f"{rel_source}: link {href!r} references missing path: {rel_target}")
+        elif fragment and target.suffix.lower() == ".md":
+            anchors = anchors_for(target)
             wanted = slugify(fragment)
             if wanted and wanted not in anchors:
-                failures.append(f"{rel_source}: link {href!r} references missing heading anchor #{fragment} in {target.relative_to(root)}")
+                failures.append(f"{rel_source}: link {href!r} references missing heading anchor #{fragment} in {rel_target}")
 
 if failures:
     for failure in failures:

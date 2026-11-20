@@ -1,26 +1,24 @@
 # Tooling
 
-This directory holds lightweight helpers and evaluation notes.
+## Local validation
 
-Current tools:
-- `tooling/run-checks.sh` — run the lightweight validation checks
-- `tooling/validate-manifests.sh` — validate YAML manifests with `yq`
-- `tooling/check-doc-budgets.sh` — warn when docs exceed soft size budgets
-- `tooling/check-map-manifest-coverage.sh` — validate that canonical context docs are covered by maps and manifests
-- `tooling/check-internal-links.sh` — validate internal markdown links and heading anchors
-- `tooling/check-core-pack.sh` — validate the preferred `docs/vendor/design-context/` core-pack boundary
-- `tooling/check-source-ingestion.sh` — validate source-ingestion boundaries for ignored source inputs and source-only research
-- `tooling/tooling-evaluation.md` — explains what is implemented now vs deferred
-
-Local validation:
+From the repository root, run the same lightweight checks as CI:
 
 ```bash
 nix shell nixpkgs#yq nixpkgs#ripgrep nixpkgs#python3 -c ./tooling/run-checks.sh
 ```
 
-Current stance:
-- implement lightweight validation now
-- apply stricter size budgets to core docs than to source-only research notes
-- defer heavy export automation until the corpus is more stable
-- keep CI aligned with the local `tooling/run-checks.sh` command
-- keep CI simple and avoid optional cache steps that add warning noise without enough payoff
+If `yq`, `rg`, and `python3` are already on `PATH`, run `./tooling/run-checks.sh` directly.
+
+## Individual checks
+
+| What it checks | Command from the repository root |
+|---|---|
+| Document size budgets (looser for research notes; exceeding a limit prints `WARN` and fails the check) | `./tooling/check-doc-budgets.sh` |
+| YAML manifest syntax | `nix shell nixpkgs#yq -c ./tooling/validate-manifests.sh` |
+| Map and manifest coverage of canonical docs | `nix shell nixpkgs#yq nixpkgs#ripgrep -c ./tooling/check-map-manifest-coverage.sh` |
+| Internal Markdown links and heading anchors | `nix shell nixpkgs#python3 -c ./tooling/check-internal-links.sh` |
+| The core pack in the preferred `docs/vendor/design-context/` layout | `nix shell nixpkgs#yq nixpkgs#ripgrep -c ./tooling/check-core-pack.sh` |
+| Boundaries for ignored source inputs and source-only research | `nix shell nixpkgs#yq nixpkgs#ripgrep -c ./tooling/check-source-ingestion.sh` |
+
+The [tooling evaluation](tooling-evaluation.md) explains why export automation is deferred until the corpus stabilizes and why CI avoids optional cache steps that add warning noise without enough payoff.

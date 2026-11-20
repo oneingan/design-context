@@ -65,14 +65,7 @@ Recommended on NixOS or with Nix installed:
 nix shell nixpkgs#yq nixpkgs#ripgrep nixpkgs#python3 -c ./tooling/run-checks.sh
 ```
 
-Or run the pieces separately:
-
-```bash
-nix shell nixpkgs#yq -c ./tooling/validate-manifests.sh
-./tooling/check-doc-budgets.sh
-nix shell nixpkgs#yq nixpkgs#ripgrep -c ./tooling/check-map-manifest-coverage.sh
-nix shell nixpkgs#python3 -c ./tooling/check-internal-links.sh
-```
+To run a single check, use the [individual check commands](tooling/README.md#individual-checks).
 
 ## Proof-of-work packet
 

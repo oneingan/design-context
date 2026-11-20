@@ -33,14 +33,7 @@
 
 ## Standard load order
 
-1. root overview
-   - `README.md`
-2. nearest navigation file
-   - usually `context/00-map.md` or an area `00-map.md`
-3. nearest manifest
-   - usually `context/manifests/project-manifest.yaml`
-4. smallest relevant leaf docs
-5. ADRs if trade-offs matter
+Read `README.md`, the nearest map, then the nearest manifest. By default, use the [context map](../00-map.md#default-load-order) and [project manifest](../manifests/project-manifest.yaml). Load the smallest relevant leaf docs; consult ADRs when trade-offs matter.
 
 ## Operational authority contract
 
@@ -124,21 +117,8 @@ entries:
 
 ### Preferred keys
 
-- `manifest_version`
-- `area`
-- `map`
-- `entries`
-
-Per entry, prefer:
-
-- `path`
-- `title`
-- `canonical`
-- `summary`
-- `load_when`
-- `tags`
-- `next_reads`
-- `status`
+- Manifest: `manifest_version`, `area`, `map`, `entries`.
+- Entry: `path`, `title`, `canonical`, `summary`, `load_when`, `tags`, `next_reads`, `status`.
 
 Use extra keys only when they improve retrieval or tooling.
 
@@ -155,16 +135,7 @@ A new file that is not discoverable through maps or manifests is incomplete.
 
 ## Abstraction rules
 
-Different layers must not collapse into one another.
-
-- maps answer **what exists and what next**
-- principles answer **what is true or required**
-- patterns answer **what shape tends to work**
-- playbooks answer **what to do now**
-- review docs answer **whether it is good enough**
-- ADRs answer **why this decision was made**
-
-If a file tries to answer all of these questions, split it.
+Keep layers distinct. If a file tries to serve them all, split it along the [layer responsibilities](#layer-responsibilities).
 
 ## Review questions
 

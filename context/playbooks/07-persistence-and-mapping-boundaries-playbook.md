@@ -24,28 +24,22 @@
 
 ### 1. Identify owned data by bounded context
 
-For each context, answer:
-- what data meaning is owned here?
-- what should not be edited directly by neighboring contexts?
+For each context, name the data whose meaning it owns. Which data should its neighbors not edit directly?
 
 ### 2. Separate domain shapes from persistence shapes
 
-List:
-- domain entities / value objects / aggregates
+List these separately:
+- domain entities, value objects, and aggregates
 - storage records or documents
 - DTOs or wire payloads
 
 ### 3. Define mapping points
 
-Show where translation happens:
-- inbound mapping from storage/wire shape to domain shape
-- outbound mapping from domain shape to storage/wire shape
+Locate both mappings: inbound from a storage or wire shape to the domain model, and outbound from the model to a storage or wire shape.
 
 ### 4. Align transactions with invariants
 
-Ask:
-- which updates must stay consistent together?
-- which operations may be eventual or asynchronous?
+Which updates must stay consistent together? Which operations allow eventual consistency or can run asynchronously?
 
 ### 5. Decide whether read models should diverge
 
@@ -53,7 +47,7 @@ If read convenience is distorting the write model, note the need for projections
 
 ### 6. Record ownership and contract notes
 
-Create a small table or note showing data ownership, mapping boundaries, and storage independence expectations.
+Record ownership, mapping boundaries, and storage independence expectations in the [output table](#output-shape) or a short note.
 
 ## Output shape
 
@@ -71,7 +65,6 @@ Create a small table or note showing data ownership, mapping boundaries, and sto
 
 ## Related docs
 
-- `context/playbooks/10-cross-context-contract-and-anti-corruption-playbook.md`
-- `context/principles/10-serialization-persistence-and-data-ownership.md`
-- `context/principles/03-bounded-contexts-and-boundaries.md`
-- `context/playbooks/10-cross-context-contract-and-anti-corruption-playbook.md`
+- [Cross-context contracts and anti-corruption](10-cross-context-contract-and-anti-corruption-playbook.md)
+- [Serialization, persistence, and data ownership](../principles/10-serialization-persistence-and-data-ownership.md)
+- [Bounded contexts and boundaries](../principles/03-bounded-contexts-and-boundaries.md)

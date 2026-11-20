@@ -19,34 +19,16 @@ The goal is broader than the original project:
 
 ## Repo identity at a glance
 
-- **Canonical name:** `design-context`
-- **Public repo:** `https://github.com/oneingan/design-context`
-- **Default agent load order:** `README.md` → `context/00-map.md` → `context/manifests/project-manifest.yaml`
-- **Default vendored path in consumer repos:** `docs/vendor/design-context/`
+- **Canonical repository:** [`design-context`](https://github.com/oneingan/design-context)
+- **Default agent load order:** `README.md` → [context map](context/00-map.md) → [project manifest](context/manifests/project-manifest.yaml)
+- **Preferred vendored path in consumer repos with a `docs/` knowledge store:** `docs/vendor/design-context/`
 - **Do not load by default:** source-repo tooling, research notes, publication notes, or other source-only maintenance material
 
 ## How to consume this repo
 
-Use this repository with **progressive disclosure**. Do not load the whole corpus unless explicitly asked.
+Use **progressive disclosure**: follow the load order above, then choose the nearest area map or manifest and the smallest relevant leaf docs. Do not load the whole corpus unless explicitly asked.
 
-Start with:
-
-1. `README.md`
-2. `context/00-map.md`
-3. `context/manifests/project-manifest.yaml`
-
-For third-party vendoring, copy the core context pack described in `VENDORING.md`. Prefer `docs/vendor/design-context/` in consumer repos that have a `docs/` knowledge store:
-
-```text
-LICENSE
-README.md
-AGENTS.md
-VENDORING.md
-context/**
-docs/adr/**
-```
-
-Do not vendor source-repository machinery such as CI, tooling, local backlog, research notes, or publication notes by default. Keep the consumer repo's `AGENTS.md` short and point it at the vendored pack instead of pasting the framework into it.
+For third-party vendoring, copy the [core context pack](VENDORING.md#default-vendored-core-pack): `LICENSE`, `README.md`, `AGENTS.md`, `VENDORING.md`, `context/**`, and `docs/adr/**`. By default, leave CI, tooling, the local backlog, research, and publication notes in the source repo. Keep the consumer's `AGENTS.md` short and point it at the pack.
 
 ## Main design inputs
 
@@ -96,12 +78,12 @@ Keep any illustrative material small, local to the canonical document that needs
 
 ## Canonical layers
 
-- `context/principles/00-map.md` — canonical design rules
-- `context/patterns/00-map.md` — reusable solution shapes
-- `context/glossary/00-map.md` — vocabulary and naming governance
-- `context/playbooks/00-map.md` — task-oriented procedures
-- `context/review/00-map.md` — quality gates and checklists
-- `context/manifests/project-manifest.yaml` — machine-readable retrieval map
+- [Principles](context/principles/00-map.md) — canonical design rules
+- [Patterns](context/patterns/00-map.md) — reusable solution shapes
+- [Glossary](context/glossary/00-map.md) — vocabulary and naming governance
+- [Playbooks](context/playbooks/00-map.md) — task-oriented procedures
+- [Review](context/review/00-map.md) — quality gates and checklists
+- [Project manifest](context/manifests/project-manifest.yaml) — machine-readable retrieval map
 
 ## Architecture decisions
 
@@ -127,7 +109,7 @@ A good release should let an agent:
 
 The repository now includes:
 
-- ADRs for information architecture, tooling strategy, publication baseline, license choice, vendoring boundary, agent-operability boundary, and agent enablement as domain-design support
+- accepted [architecture decisions](#architecture-decisions)
 - canonical principles derived from the source books
 - reusable patterns for boundaries, workflows, errors, and agent work orchestration
 - glossary and naming governance

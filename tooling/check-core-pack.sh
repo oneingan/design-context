@@ -18,33 +18,23 @@ cd "$repo_root"
 
 fail=0
 
-require_path() {
-  local path="$1"
-  if [ ! -e "$path" ]; then
+for path in LICENSE README.md AGENTS.md VENDORING.md context docs/adr; do
+  if [ -e "$path" ]; then
+    echo "OK   core path exists: $path"
+  else
     echo "FAIL missing core path: $path" >&2
     fail=1
-  else
-    echo "OK   core path exists: $path"
   fi
-}
-
-require_text() {
-  local file="$1"
-  local text="$2"
-  if ! grep -Fq -- "$text" "$file"; then
-    echo "FAIL $file does not mention: $text" >&2
-    fail=1
-  else
-    echo "OK   $file mentions: $text"
-  fi
-}
-
-for path in LICENSE README.md AGENTS.md VENDORING.md context docs/adr; do
-  require_path "$path"
 done
 
+preferred_location=docs/vendor/design-context
 for file in README.md VENDORING.md docs/adr/0005-core-context-pack-and-vendoring-boundary.md context/manifests/project-manifest.yaml; do
-  require_text "$file" "docs/vendor/design-context"
+  if grep -Fq -- "$preferred_location" "$file"; then
+    echo "OK   $file mentions: $preferred_location"
+  else
+    echo "FAIL $file does not mention: $preferred_location" >&2
+    fail=1
+  fi
 done
 
 # The default core pack should not rely on source-only maintenance material.
@@ -65,7 +55,7 @@ done < <(rg -n "$source_only_pattern" README.md AGENTS.md VENDORING.md context d
 # pack remains internally navigable.
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-pack="$tmp/consumer-repo/docs/vendor/design-context"
+pack="$tmp/consumer-repo/$preferred_location"
 mkdir -p "$pack/docs"
 cp LICENSE README.md AGENTS.md VENDORING.md "$pack/"
 cp -a context "$pack/context"
@@ -73,25 +63,25 @@ cp -a docs/adr "$pack/docs/adr"
 
 (
   cd "$pack"
+  invalid=0
   for manifest in context/manifests/*-manifest.yaml; do
-    yq . "$manifest" >/dev/null
-  done
-
-  missing=0
-  for manifest in context/manifests/*-manifest.yaml; do
+    if ! paths=$(yq -r '.. | select(has("path")?) | .path' "$manifest"); then
+      echo "FAIL cannot read copied pack manifest: $manifest" >&2
+      invalid=1
+      continue
+    fi
     while IFS= read -r path; do
-      [ -z "$path" ] && continue
-      if [ ! -e "$path" ]; then
+      if [ -n "$path" ] && [ ! -e "$path" ]; then
         echo "FAIL copied pack manifest references missing path: $manifest -> $path" >&2
-        missing=1
+        invalid=1
       fi
-    done < <(yq -r '.. | select(has("path")?) | .path' "$manifest")
+    done <<< "$paths"
   done
-  exit "$missing"
+  exit "$invalid"
 ) || fail=1
 
 if [ "$fail" -ne 0 ]; then
   exit "$fail"
 fi
 
-echo "OK   core pack validates in docs/vendor/design-context/ layout"
+echo "OK   core pack validates in $preferred_location/ layout"
