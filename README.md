@@ -77,13 +77,13 @@ Favor prose guidance in the [canonical layers](#canonical-layers), alongside map
 
 ## Architecture decisions
 
-- `docs/adr/0001-information-architecture-and-manifests.md` — structural decision for maps/manifests/layers
-- `docs/adr/0002-lightweight-validation-before-agent-exports.md` — tooling and export strategy
-- `docs/adr/0003-v0-name-and-publication-baseline.md` — v0 naming and publication baseline
-- `docs/adr/0004-license-choice.md` — repository license choice
-- `docs/adr/0005-core-context-pack-and-vendoring-boundary.md` — third-party vendoring boundary
-- `docs/adr/0006-agent-operability-boundary.md` — boundary for agent-operability guidance
-- `docs/adr/0007-agent-enable-domain-design.md` — agent enablement as support for domain design
+- [0001: Information architecture and manifest shape](docs/adr/0001-information-architecture-and-manifests.md)
+- [0002: Lightweight validation before agent exports](docs/adr/0002-lightweight-validation-before-agent-exports.md)
+- [0003: v0 name and publication baseline](docs/adr/0003-v0-name-and-publication-baseline.md)
+- [0004: MIT license for v0](docs/adr/0004-license-choice.md)
+- [0005: Core context pack and vendoring boundary](docs/adr/0005-core-context-pack-and-vendoring-boundary.md)
+- [0006: Agent operability boundary](docs/adr/0006-agent-operability-boundary.md)
+- [0007: Agent enablement serves domain design](docs/adr/0007-agent-enable-domain-design.md)
 
 ## Success criteria
 

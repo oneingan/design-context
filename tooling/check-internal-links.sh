@@ -35,19 +35,20 @@ def slugify(text: str) -> str:
 
 def unfenced_headings(text: str) -> Iterator[str]:
     start = 0
-    opener = ""
-    for match in fence_line.finditer(text):
-        marker, tail = match.groups()
-        if opener:
-            if marker.startswith(opener) and not tail.strip(" \t"):
-                opener = ""
-                start = match.end()
-        elif marker[0] == "~" or "`" not in tail:
-            # A backtick fence cannot have backticks in its info string.
-            yield from heading.findall(text, start, match.start())
-            opener = marker
-    if not opener:
-        yield from heading.findall(text, start)
+    fences = fence_line.finditer(text)
+    for opening in fences:
+        marker, info = opening.groups()
+        if marker.startswith("`") and "`" in info:
+            continue  # A backtick fence cannot have backticks in its info string.
+        yield from heading.findall(text, start, opening.start())
+        for closing in fences:
+            candidate, tail = closing.groups()
+            if candidate.startswith(marker) and not tail.strip(" \t"):
+                start = closing.end()
+                break
+        else:
+            return  # An unclosed fence extends to the end of the document.
+    yield from heading.findall(text, start)
 
 
 @lru_cache(maxsize=None)

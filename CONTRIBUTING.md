@@ -90,12 +90,7 @@ Do not paste long logs unless the failure or evidence would be hard to reproduce
 
 ## When to write an ADR
 
-Use the [ADR writing playbook](context/playbooks/04-adr-writing-playbook.md) to write or update an ADR when you change:
-- repository structure
-- naming or boundary meaning
-- tooling strategy
-- export, vendoring, or publication strategy
-- review policy
+Write or update an ADR for the [decisions listed in the playbook](context/playbooks/04-adr-writing-playbook.md#triggers-that-justify-an-adr). In this repository, that includes changes to tooling, export, vendoring, or publication strategy.
 
 ## If you are unsure
 

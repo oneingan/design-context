@@ -23,7 +23,7 @@
 | agent enablement layer | Agent-operability guidance that helps agents apply the domain-design core rather than becoming an independent AI-workflow core. | Defined by ADR 0007. |
 | harnessability | The degree to which a repository's structure, docs, checks, and evidence make framework-guided agent work steerable, observable, and correctable. | Prefer improving code, docs, schemas, and checks before adding prompt instructions. |
 | canonical | The primary operational authority for a topic within this framework. | Canonical docs outrank downstream summaries or ad hoc guidance; authority does not imply complete domain knowledge. |
-| design deviation | A scoped, justified departure from canonical guidance. | Should record affected guidance, rationale, risk, and revisit trigger. |
+| design deviation | A scoped, justified departure from canonical guidance. | The [ADR playbook](../playbooks/04-adr-writing-playbook.md#adr-vs-design-deviation) lists what to record and when to prefer an ADR. |
 | map | A navigation document that says what exists and what to read next. | Usually `00-map.md` or a local `README.md`. |
 | manifest | Machine-readable retrieval metadata for an area. | Used for discovery and automation. |
 | principle | A stable rule or design constraint. | Explains what is true or required. |
@@ -31,7 +31,7 @@
 | playbook | A task-oriented procedure. | Explains what to do now. |
 | glossary | A set of stable term definitions. | Keeps language aligned. |
 | review artifact | A checklist, rubric, or gate used to evaluate proposed changes. | Review docs are evaluative, not explanatory. |
-| ADR | Architecture Decision Record: a durable note of a structural decision, trade-offs, and consequences. | Use for meaningful design choices. |
+| ADR | Architecture Decision Record: a durable note of a structural decision, trade-offs, and consequences. | Use the [ADR decision test](../playbooks/04-adr-writing-playbook.md#adr-decision-test) for meaningful design choices. |
 | domain model | A purposeful system of abstractions chosen to understand a domain and make decisions about it. | Not identical to any one artifact or implementation. |
 | model expression | A partial representation of a domain model in conversation, a document, diagram, UI, contract, schema, test, code, or data. | Different expressions may serve different audiences; unexplained drift between them is a modeling signal. |
 | bounded context | The semantic scope within which a model and vocabulary are valid. | Boundary of meaning before technology. |

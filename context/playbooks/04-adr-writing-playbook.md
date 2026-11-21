@@ -50,11 +50,9 @@ Not every exception needs an ADR. Use the smallest durable record that preserves
 
 | Situation | Prefer |
 |---|---|
-| narrow local exception to canonical guidance | design deviation record |
-| temporary exception with known revisit trigger | design deviation record |
-| decision changes boundaries, vocabulary, retrieval, review, or distribution policy | ADR |
+| narrow local exception to canonical guidance, or temporary exception with a known revisit trigger | design deviation record |
+| one of the [ADR triggers](#triggers-that-justify-an-adr) applies, or the decision affects many future contributors | ADR |
 | same deviation repeats across scopes | ADR or canonical guidance update |
-| decision affects many future contributors | ADR |
 
 A design deviation should record:
 - canonical guidance affected
@@ -117,7 +115,7 @@ Update or link the affected maps, manifests, principles, playbooks, and review d
 
 ## Related docs
 
-- `docs/adr/0001-information-architecture-and-manifests.md`
-- `docs/adr/0002-lightweight-validation-before-agent-exports.md`
-- `docs/adr/0005-core-context-pack-and-vendoring-boundary.md`
-- `context/review/01-quality-gates.md`
+- [ADR 0001: Information architecture and manifest shape](../../docs/adr/0001-information-architecture-and-manifests.md)
+- [ADR 0002: Lightweight validation before agent exports](../../docs/adr/0002-lightweight-validation-before-agent-exports.md)
+- [ADR 0005: Core context pack and vendoring boundary](../../docs/adr/0005-core-context-pack-and-vendoring-boundary.md)
+- [Quality gates](../review/01-quality-gates.md)
