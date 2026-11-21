@@ -47,20 +47,11 @@ Use:
 
 ## Process for introducing a new term
 
-1. **Check whether the concept already exists**
-   - search nearby glossary, principle, and playbook docs first
-2. **Choose the canonical term**
-   - one preferred term per scope
-3. **Write a short definition**
-   - ideally one sentence
-4. **Define the scope**
-   - framework-wide, area-specific, or domain-specific
-5. **Record aliases or anti-terms if needed**
-   - note what people may say and what they should prefer instead
-6. **Update the right discovery artifacts**
-   - glossary first, then maps/manifests if canonical docs are added or renamed
-7. **Run a vocabulary drift review**
-   - use `context/review/04-vocabulary-drift-checklist.md`
+1. Search the glossary and nearby principles and playbooks for the concept.
+2. Write a [glossary entry](../principles/02-ubiquitous-language-and-naming.md#minimum-outputs-for-new-concepts) with one preferred term, a short definition (ideally one sentence), and its scope: framework, area, or domain.
+3. Record any aliases or anti-terms alongside the preferred term.
+4. Update the glossary first, then the maps and manifests if a canonical document was added or renamed.
+5. Run the [vocabulary drift checklist](../review/04-vocabulary-drift-checklist.md).
 
 ## When to write an ADR for naming
 

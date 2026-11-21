@@ -10,15 +10,13 @@ research_max=350
 exit_code=0
 
 check_file() {
-  local file="$1"
-  local budget="$2"
-  local lines
-  lines=$(wc -l < "$file" | tr -d ' ')
-  if [ "$lines" -gt "$budget" ]; then
-    echo "WARN $file ($lines lines > budget $budget)"
+  local file=$1 budget=$2 lines
+  lines=$(wc -l < "$file")
+  if (( lines > budget )); then
+    printf 'WARN %s (%d lines > budget %d)\n' "$file" "$lines" "$budget"
     exit_code=1
   else
-    echo "OK   $file ($lines/$budget)"
+    printf 'OK   %s (%d/%d)\n' "$file" "$lines" "$budget"
   fi
 }
 

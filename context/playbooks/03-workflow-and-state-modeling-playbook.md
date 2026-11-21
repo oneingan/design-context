@@ -45,12 +45,7 @@ Capture the decision points that change outcomes, not every implementation detai
 
 ### 4. Describe state transitions
 
-If states matter, document:
-- current state
-- triggering action or event
-- resulting state
-- guard condition or invariant
-- side effects at the edge
+When states matter, use the [example transition table](#example-transition-table) as a guide. Identify what triggers each transition, the guard or invariant, and any side effects at the edge.
 
 ### 5. Separate core from edge actions
 
@@ -62,14 +57,9 @@ Mark which steps are:
 
 ### 6. Document failures and uncertain outcomes
 
-Classify separately:
-- domain rejection
-- contract or input failure
-- confirmed operational failure
-- unknown outcome after an external effect may have occurred
-- unexpected signal in the wrong state
+Use the [failure taxonomy](09-domain-error-and-failure-taxonomy-playbook.md#3-classify-failures-and-outcome-uncertainty-by-meaning) to distinguish domain rejections, contract or input failures, and unexpected signals in the wrong state.
 
-Record the evidence required to call a failure confirmed. A missing response alone normally supports an unknown outcome, not a failure transition.
+Record what evidence confirms an operational failure. If an external effect may have occurred, a missing response alone normally supports an unknown outcome, not a failure transition.
 
 ### 7. Model waiting, authority, and reconciliation
 

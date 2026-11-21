@@ -30,6 +30,10 @@ fi
 project_docs=$(yq -r '.canonical_documents[]?.path' "$project_manifest" | sort -u)
 
 # Project areas should expose existing paths, maps, and manifests.
+if ! project_areas=$(yq -r '.areas[]? | [.path, (.map // ""), (.manifest // "")] | @tsv' "$project_manifest"); then
+  fail_msg "cannot read areas from $project_manifest"
+  exit 1
+fi
 while IFS=$'\t' read -r area_path map manifest; do
   require_path "$area_path" "project area"
   require_path "$map" "project area map"
@@ -37,7 +41,7 @@ while IFS=$'\t' read -r area_path map manifest; do
   if [ -n "$map" ] && [ "$map" != "null" ] && ! rg -F "$map" context/00-map.md >/dev/null; then
     fail_msg "context/00-map.md does not mention area map: $map"
   fi
-done < <(yq -r '.areas[]? | [.path, (.map // ""), (.manifest // "")] | @tsv' "$project_manifest")
+done <<< "$project_areas"
 
 # Project-level canonical paths should exist.
 while IFS= read -r path; do

@@ -32,9 +32,7 @@ Release notes are maintained in the [changelog](../CHANGELOG.md).
 
 ## Local validation
 
-```bash
-nix shell nixpkgs#yq nixpkgs#ripgrep nixpkgs#python3 -c ./tooling/run-checks.sh
-```
+Run `./tooling/run-checks.sh`. The [local validation guide](../tooling/README.md#local-validation) gives the dependencies and the Nix command used by CI.
 
 ## Suggested GitHub push flow
 

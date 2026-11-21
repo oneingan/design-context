@@ -14,24 +14,7 @@ Create a reusable, language-agnostic agent context framework inspired by `tenets
 
 ## 3. Recommended content model
 
-The repository should separate content into clear layers:
-
-1. **Maps**
-   - tell agents what exists and what to read next
-2. **Principles**
-   - stable, canonical rules and design tenets
-3. **Patterns**
-   - reusable structures such as boundaries, workflows, error models, state transitions, integration seams
-4. **Playbooks**
-   - task-oriented instructions such as modeling a domain, defining a boundary, reviewing a design, or adding an integration
-5. **Glossary**
-   - ubiquitous language for the framework itself and project-specific domain glossaries
-6. **Manifests**
-   - machine-readable summaries for retrieval and automation
-7. **Review**
-   - quality gates and checklists
-8. **ADRs**
-   - explicit, durable trade-offs
+Use the [layer responsibilities](../context/principles/01-information-architecture-and-manifests.md#layer-responsibilities) to decide where guidance belongs. Keep framework vocabulary in the framework glossary and project-specific terms in domain glossaries.
 
 ## 4. Proposed repository shape
 

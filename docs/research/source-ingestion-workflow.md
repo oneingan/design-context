@@ -39,19 +39,7 @@ Record the source's identity, type, framework role, and source-only status in th
 
 ### 2. Create a reading map
 
-Map source sections to framework capabilities, not to new documents.
-
-Good capability buckets include:
-- information architecture and retrieval
-- naming and vocabulary
-- deep modules and information hiding
-- domain modeling and ubiquitous language
-- business events and event catalogs
-- bounded contexts and contracts
-- workflow, state, and effects
-- errors and edge responsibilities
-- persistence and data ownership
-- model evolution
+Map source sections to framework capabilities, not to new documents. The [source reading map](source-reading-map.md#capability-map) pairs capabilities such as information hiding, event discovery, and data ownership with source locators and likely canonical homes.
 
 ### 3. Extract source claims
 

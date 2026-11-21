@@ -132,7 +132,8 @@ A meaningful workflow or boundary description should usually answer:
 - where are observations detected and translated?
 - which source is authoritative for each disputed fact?
 - how are retries correlated to one business intention?
-- who owns execution of each edge mechanism, who operates reconciliation, which bounded context owns local state and consequences, and which accountable person or role accepts the policy for its declared purpose and scope?
+- who owns execution of each edge mechanism, who operates reconciliation, and which bounded context owns local state and consequences?
+- which accountable person or role [accepts the policy](#8-separate-fact-authority-operational-ownership-and-policy-acceptance) for its declared purpose and scope?
 - what can the caller or downstream context rely on?
 
 ## Review questions
