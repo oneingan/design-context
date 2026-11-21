@@ -27,13 +27,13 @@ Write an ADR when a decision changes:
 
 ## ADR decision test
 
-Before writing an ADR, check that the decision is:
+Before writing an ADR, ask:
 
-- hard to reverse enough that rediscovery would be costly
-- surprising without context enough that a future reader may try to undo it
-- a real trade-off with meaningful alternatives, not just the obvious path
+- Is the decision hard to reverse and costly to rediscover?
+- Without the context, might a future reader find it surprising and try to undo it?
+- Was there a real trade-off between meaningful alternatives?
 
-If these are not true, prefer a smaller note, design deviation, issue comment, or no durable record.
+If not, prefer a smaller note, design deviation, issue comment, or no durable record.
 
 ## Advice and lifecycle
 
@@ -84,12 +84,7 @@ Capture both benefits and costs.
 
 ### 5. Link impacted artifacts
 
-Update or reference:
-- maps
-- manifests
-- principle docs
-- playbooks
-- review docs
+Update or link the affected maps, manifests, principles, playbooks, and review docs.
 
 ## Minimum ADR outline
 
@@ -115,7 +110,7 @@ Update or reference:
 ## Review questions
 
 - Will future contributors need this decision explained again?
-- Is the decision hard to reverse, surprising without context, and a real trade-off?
+- Does the decision meet the [ADR decision test](#adr-decision-test)?
 - Does this change affect multiple artifacts or future direction?
 - Are alternatives and consequences explicit?
 - Have the impacted maps/manifests been updated?

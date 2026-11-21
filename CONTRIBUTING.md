@@ -69,12 +69,7 @@ To run a single check, use the [individual check commands](tooling/README.md#ind
 
 ## Proof-of-work packet
 
-Keep PR evidence compact and tied to the change. Include:
-
-- what changed and why
-- validation commands run and result
-- map, manifest, glossary, source-review, and ADR impact when relevant
-- deferred follow-up or known limits
+State what changed and why. Keep the [PR template's evidence packet](.github/pull_request_template.md#evidence-packet) focused on the validation commands and results, relevant impacts, and any follow-up or known limits.
 
 Do not paste long logs unless the failure or evidence would be hard to reproduce.
 
@@ -95,7 +90,7 @@ Do not paste long logs unless the failure or evidence would be hard to reproduce
 
 ## When to write an ADR
 
-Write or update an ADR when you change:
+Use the [ADR writing playbook](context/playbooks/04-adr-writing-playbook.md) to write or update an ADR when you change:
 - repository structure
 - naming or boundary meaning
 - tooling strategy

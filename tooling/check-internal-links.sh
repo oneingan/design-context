@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import re
 import sys
+from collections.abc import Iterator
 from functools import lru_cache
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -21,16 +22,32 @@ external_schemes = {"http", "https", "mailto", "tel", "ftp"}
 inline_link = re.compile(r"!?\[[^\]\n]+\]\(([^)\s]+)(?:\s+['\"][^)]*['\"])?\)")
 reference_link = re.compile(r"^[ \t]*\[[^\]]+\]:[ \t]+(\S+)", re.MULTILINE)
 heading = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.MULTILINE)
+fence_line = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$", re.MULTILINE)
 
 
 def slugify(text: str) -> str:
     text = re.sub(r"<[^>]+>", "", text)
     text = re.sub(r"[`*_~]", "", text)
     text = text.strip().lower()
-    text = re.sub(r"[^\w\s-]", "", text, flags=re.UNICODE)
-    text = re.sub(r"\s+", "-", text)
-    text = re.sub(r"-+", "-", text)
-    return text.strip("-")
+    text = re.sub(r"[^\w\s-]", "", text)
+    return re.sub(r"[\s-]+", "-", text).strip("-")
+
+
+def unfenced_headings(text: str) -> Iterator[str]:
+    start = 0
+    opener = ""
+    for match in fence_line.finditer(text):
+        marker, tail = match.groups()
+        if opener:
+            if marker.startswith(opener) and not tail.strip(" \t"):
+                opener = ""
+                start = match.end()
+        elif marker[0] == "~" or "`" not in tail:
+            # A backtick fence cannot have backticks in its info string.
+            yield from heading.findall(text, start, match.start())
+            opener = marker
+    if not opener:
+        yield from heading.findall(text, start)
 
 
 @lru_cache(maxsize=None)
@@ -38,8 +55,8 @@ def anchors_for(path: Path) -> set[str]:
     text = path.read_text(encoding="utf-8", errors="replace")
     anchors: set[str] = set()
     seen: dict[str, int] = {}
-    for match in heading.finditer(text):
-        base = slugify(match.group(1))
+    for title in unfenced_headings(text):
+        base = slugify(title)
         if not base:
             continue
         count = seen.get(base, 0)
@@ -52,14 +69,27 @@ def is_external(href: str) -> bool:
     return urlparse(href).scheme.lower() in external_schemes
 
 
-def target_for(source: Path, href: str) -> tuple[Path, str]:
-    path, _, fragment = href.partition("#")
+def target_error(source: Path, link: str) -> str | None:
+    path, _, fragment = link.partition("#")
     path = unquote(path.split("?", 1)[0])
     target = source
     if path:
         base = root if path.startswith("/") else source.parent
         target = (base / path.lstrip("/")).resolve()
-    return target, unquote(fragment)
+
+    try:
+        rel_target = target.relative_to(root)
+    except ValueError:
+        return f"points outside the repository: {target}"
+    if not target.exists():
+        return f"references missing path: {rel_target}"
+    if fragment and target.suffix.lower() == ".md":
+        fragment = unquote(fragment)
+        anchors = anchors_for(target)
+        wanted = slugify(fragment)
+        if wanted and wanted not in anchors:
+            return f"references missing heading anchor #{fragment} in {rel_target}"
+    return None
 
 
 failures: list[str] = []
@@ -77,20 +107,10 @@ for source in sorted(sources):
         if not link or (link != href and is_external(link)):
             continue
 
-        target, fragment = target_for(source, link)
         checked += 1
-        try:
-            rel_target = target.relative_to(root)
-        except ValueError:
-            failures.append(f"{rel_source}: link {href!r} points outside the repository: {target}")
-            continue
-        if not target.exists():
-            failures.append(f"{rel_source}: link {href!r} references missing path: {rel_target}")
-        elif fragment and target.suffix.lower() == ".md":
-            anchors = anchors_for(target)
-            wanted = slugify(fragment)
-            if wanted and wanted not in anchors:
-                failures.append(f"{rel_source}: link {href!r} references missing heading anchor #{fragment} in {rel_target}")
+        error = target_error(source, link)
+        if error:
+            failures.append(f"{rel_source}: link {href!r} {error}")
 
 if failures:
     for failure in failures:

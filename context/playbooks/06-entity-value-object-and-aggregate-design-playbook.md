@@ -28,28 +28,15 @@ Start from the glossary and workflows, not from implementation classes.
 
 ### 2. Ask whether continuity matters
 
-For each concept, ask:
-- do we care that this is the same thing over time?
-- does it have its own lifecycle?
-- do others refer to it as a stable identity?
-
-If yes, it may be an entity.
-If no, it may be a value object.
+Does the domain need to recognize the same thing over time? Look for a lifecycle of its own or a stable identity that others refer to. If continuity matters, consider an entity; otherwise, consider a value object.
 
 ### 3. Identify the value objects
 
-Look for concepts mostly defined by:
-- attributes
-- validation rules
-- semantic meaning
-- replacement rather than tracked continuity
+Look for concepts defined mainly by their attributes, meaning, and validation rules. Can one value replace another without tracking identity?
 
 ### 4. Identify aggregate boundaries
 
-Ask:
-- which invariants must hold together?
-- what must be consistent at update time?
-- where would splitting create unsafe partial updates?
+Which invariants must hold together, and what needs to stay consistent during an update? Where would a split allow an unsafe partial update?
 
 ### 5. Define cross-aggregate coordination explicitly
 
@@ -57,7 +44,7 @@ If multiple aggregates must interact, note the workflow, event, or orchestration
 
 ### 6. Record the design decision
 
-Create a short classification note or table.
+Record each classification, its reason, and the aggregate in the [output table](#output-shape) or a short note.
 
 ## Output shape
 

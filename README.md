@@ -64,25 +64,15 @@ Recent sources such as Fowler agentic patterns, Thoughtworks Radar, and Lattice 
 
 ## Repository stance
 
-The canonical layer should be mostly:
-
-- prose principles
-- reusable patterns
-- glossaries and naming rules
-- playbooks and checklists
-- decision records
-- manifests and schemas
-- maps and review artifacts
-
-Keep any illustrative material small, local to the canonical document that needs it, and subordinate to the rule or playbook it clarifies.
+Favor prose guidance in the [canonical layers](#canonical-layers), alongside maps, manifests, schemas, and [architecture decision records](#architecture-decisions). Keep any illustrative material small, local to the canonical document that needs it, and subordinate to the rule or playbook it clarifies.
 
 ## Canonical layers
 
-- [Principles](context/principles/00-map.md) — canonical design rules
-- [Patterns](context/patterns/00-map.md) — reusable solution shapes
+- [Principles](context/principles/00-map.md) — canonical design rules drawn from the source books
+- [Patterns](context/patterns/00-map.md) — reusable shapes for boundaries, workflows, errors, and agent work orchestration
 - [Glossary](context/glossary/00-map.md) — vocabulary and naming governance
-- [Playbooks](context/playbooks/00-map.md) — task-oriented procedures
-- [Review](context/review/00-map.md) — quality gates and checklists
+- [Playbooks](context/playbooks/00-map.md) — procedures for domain modeling, boundaries, workflows, trusted data, aggregate design, persistence boundaries, business event discovery, failure taxonomy, cross-context contracts, and agent-ready repositories
+- [Review](context/review/00-map.md) — repository quality gates and checklists, including reviews of event, contract, and agent-operability artifacts
 - [Project manifest](context/manifests/project-manifest.yaml) — machine-readable retrieval map
 
 ## Architecture decisions
@@ -107,15 +97,7 @@ A good release should let an agent:
 
 ## Current status
 
-The repository now includes:
-
-- accepted [architecture decisions](#architecture-decisions)
-- canonical principles derived from the source books
-- reusable patterns for boundaries, workflows, errors, and agent work orchestration
-- glossary and naming governance
-- playbooks for domain modeling, boundaries, workflows, trusted data, aggregate design, persistence boundaries, business event discovery, failure taxonomy, cross-context contracts, and agent-ready repositories
-- review checklists and repo quality gates, including event/contract and agent-operability artifact review
-- lightweight source-repo validation scripts for manifests and doc budgets
+The [canonical layers](#canonical-layers) and [accepted architecture decisions](#architecture-decisions) are in place. Lightweight scripts in the source repository validate manifests and document size budgets.
 
 ## Recommended next steps
 
