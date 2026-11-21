@@ -85,15 +85,7 @@ Classify each claim as:
 
 ### 5. Propose the smallest canonical change
 
-For each real gap, propose a concrete change before editing.
-
-A proposal should state:
-- target canonical doc
-- intended change
-- rationale
-- risk
-- whether vocabulary drift review is needed
-- whether an ADR is needed
+For each real gap, use the [proposal fields](#canonical-change-proposal) to describe the intended change before editing. Under *Vocabulary impact*, say whether a drift review is needed.
 
 ### 6. Apply normal review gates
 

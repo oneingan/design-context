@@ -3,7 +3,7 @@
 ## Summary
 
 - v0 is published as `design-context`.
-- **v0.6.2 — Proportionate Agent Verification** is the current release, making sufficient, risk-shaped verification the default without weakening required gates or accountable acceptance.
+- The [release status](../README.md#release-status) names the current release and its scope.
 - CI should run the same lightweight checks used locally.
 - Export automation to other agent formats remains intentionally deferred.
 - The core framework should stay compact and canonical before adding distribution conveniences.
@@ -28,7 +28,7 @@
 
 ## Changelog
 
-Release notes are maintained in `CHANGELOG.md`.
+Release notes are maintained in the [changelog](../CHANGELOG.md).
 
 ## Local validation
 

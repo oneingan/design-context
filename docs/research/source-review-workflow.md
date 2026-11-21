@@ -81,14 +81,10 @@ When many second-order sources agree, record the convergence as evidence, but st
 
 ### 4. Run context fitness review
 
-Classify each claim with one of:
+Give each claim one classification. Use the [gap classifications](source-ingestion-workflow.md#4-run-source-to-context-gap-analysis) (`covered`, `partial gap`, `new gap`, `no-op`) or one of these review-specific findings:
 
 | Classification | Meaning |
 |---|---|
-| covered | Canonical docs already address the claim. |
-| partial gap | Current docs cover the idea but miss an important distinction. |
-| new gap | The framework lacks needed guidance. |
-| no-op | Interesting but not useful for this framework. |
 | obsolete guidance | Existing guidance is likely outdated or harmful. |
 | model compatibility issue | Guidance is sound, but a model class may misread, ignore, or over-apply it. |
 | tooling gap | The rule exists but checks or export tooling do not support it. |
@@ -121,14 +117,7 @@ Use the smallest response that addresses the evidence:
 
 ### 7. Propose canonical changes separately
 
-Before editing `context/**`, state:
-- target canonical doc
-- intended change
-- rationale
-- risk
-- vocabulary impact
-- ADR impact
-- validation needed
+Before editing `context/**`, describe the change using the [proposal fields](source-ingestion-workflow.md#canonical-change-proposal). Note any vocabulary and ADR impacts and how you will validate the change.
 
 Prefer existing docs. Add files, maps, or manifests only when the concept cannot fit an existing home.
 

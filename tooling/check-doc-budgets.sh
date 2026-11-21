@@ -23,21 +23,19 @@ check_file() {
   fi
 }
 
-check_file README.md "$root_max"
-check_file AGENTS.md "$root_max"
-check_file VENDORING.md "$root_max"
-check_file vision.md "$root_max"
+for file in README.md AGENTS.md VENDORING.md vision.md; do
+  check_file "$file" "$root_max"
+done
 
 while IFS= read -r -d '' file; do
   check_file "$file" "$map_max"
-done < <(find context -type f \( -name '00-map.md' -o -path '*/README.md' \) -print0)
+done < <(find context -type f \( -name '00-map.md' -o -name 'README.md' \) -print0)
 
 while IFS= read -r -d '' file; do
   case "$file" in
-    */README.md|*/00-map.md) continue ;;
     docs/research/*) check_file "$file" "$research_max" ;;
     *) check_file "$file" "$leaf_max" ;;
   esac
-done < <(find context docs -type f -name '*.md' -print0)
+done < <(find context docs -type f -name '*.md' ! -name 'README.md' ! -name '00-map.md' -print0)
 
 exit "$exit_code"

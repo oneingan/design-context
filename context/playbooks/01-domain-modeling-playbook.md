@@ -101,14 +101,7 @@ Confirm each candidate with examples, exceptions, and the people who use the lan
 
 ### 3. Capture business events and outcomes
 
-List the events that matter to the business.
-
-Examples:
-- order placed
-- claim approved
-- payment authorized
-
-These help reveal workflows and state transitions.
+List business events such as *order placed*, *claim approved*, or *payment authorized*. Use them to identify workflows and state transitions. If you need a catalog, follow the [event discovery playbook](08-business-event-discovery-and-event-catalog-playbook.md).
 
 ### 4. Identify candidate concepts
 
@@ -150,24 +143,19 @@ Start small. Split only when the seam protects meaning.
 
 ### 9. Produce the minimum artifact set
 
-Create or update:
-- glossary entries
-- a context overview
-- workflow notes
-- invariant list
-- boundary assumptions
+Create or update the [minimum outputs](#minimum-outputs) for the scope you modeled.
 
 ## Minimum outputs
 
 Scale the record to uncertainty and decision risk; one compact table or note may cover several items.
 
-- scope statement and intended outcome
+- context overview with the scope statement and intended outcome
 - participants, missing perspectives, and knowledge provenance where they affect decisions
-- term list or glossary seed
+- terms in scope, as a list or as glossary entries
 - event list
-- workflow inventory
+- workflow inventory and notes
 - invariant list
-- candidate bounded contexts and the contrast used to challenge them
+- candidate bounded contexts, boundary assumptions, and the contrast used to challenge them
 
 ## Lightweight artifact shape
 
