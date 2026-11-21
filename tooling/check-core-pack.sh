@@ -17,8 +17,26 @@ for path in "${root_files[@]}" context docs/adr; do
   fi
 done
 
+project_manifest=context/manifests/project-manifest.yaml
+required_includes=$(printf '%s\n' "${root_files[@]}" 'context/**' 'docs/adr/**')
+if ! missing=$(yq -er --arg required "$required_includes" '
+  .consumption.default_pack.include | (arrays // error("expected an include list"))
+  | (($required | split("\n")) - .) | join(", ")
+' "$project_manifest"); then
+  echo "FAIL $project_manifest: consumption.default_pack.include must be a readable list" >&2
+  fail=1
+elif [ -n "$missing" ]; then
+  echo "FAIL $project_manifest: consumption.default_pack.include is missing: $missing" >&2
+  fail=1
+fi
+
 preferred_location=docs/vendor/design-context
-for file in README.md VENDORING.md docs/adr/0005-core-context-pack-and-vendoring-boundary.md context/manifests/project-manifest.yaml; do
+boundary_docs=(
+  VENDORING.md
+  docs/adr/0005-core-context-pack-and-vendoring-boundary.md
+  "$project_manifest"
+)
+for file in README.md "${boundary_docs[@]}"; do
   if grep -Fq -- "$preferred_location" "$file"; then
     echo "OK   $file mentions: $preferred_location"
   else
@@ -27,18 +45,16 @@ for file in README.md VENDORING.md docs/adr/0005-core-context-pack-and-vendoring
   fi
 done
 
-# The default core pack should not rely on source-only maintenance material.
-# These references are allowed only where the vendoring boundary itself explains exclusions.
+# Only the boundary documents may refer to source-only maintenance material.
 source_only_pattern='(^|[^[:alnum:]_./-])(tooling/|CONTRIBUTING\.md|vision\.md|docs/research/|docs/repository-plan\.md|docs/publication-and-maintenance\.md)'
 while IFS=: read -r file line rest; do
-  case "$file" in
-    VENDORING.md|docs/adr/0005-core-context-pack-and-vendoring-boundary.md|context/manifests/project-manifest.yaml)
-      ;;
-    *)
-      echo "FAIL source-only reference in core doc: $file:$line:$rest" >&2
-      fail=1
-      ;;
-  esac
+  for doc in "${boundary_docs[@]}"; do
+    if [[ $file == "$doc" ]]; then
+      continue 2  # Skip this match.
+    fi
+  done
+  echo "FAIL source-only reference in core doc: $file:$line:$rest" >&2
+  fail=1
 done < <(rg -n "$source_only_pattern" README.md AGENTS.md VENDORING.md context docs/adr -g '*.md' -g '*.yaml' || true)
 
 # Build the preferred consumer layout in a temp directory and verify that the copied

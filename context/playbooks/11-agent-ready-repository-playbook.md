@@ -30,14 +30,9 @@
 
 ### 1. Make the entrypoint a map, not a manual
 
-Keep `AGENTS.md` short. It should tell the agent:
+Point `AGENTS.md` to the project docs and the vendored `design-context` pack, as in the [example consumer layout](../../VENDORING.md#suggested-consumer-layout). Name the validation commands that matter and what not to read by default.
 
-- where project-specific docs live
-- where vendored `design-context` lives
-- which validation commands matter
-- what not to read by default
-
-If it grows into a handbook, split detail into focused docs and link to them.
+Keep the entrypoint short: move handbook detail into focused docs and link to them.
 
 ### 2. Put required knowledge in repo-local artifacts
 

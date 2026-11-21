@@ -10,7 +10,7 @@
 
 ## Default vendored core pack
 
-Copy these paths into one stable vendored directory:
+Prefer `docs/vendor/design-context/` when the consumer repo has a `docs/` directory. If it does not use `docs/`, use `vendor/design-context/` or `third_party/design-context/`. Copy these paths together into the chosen directory:
 
 ```text
 LICENSE
@@ -21,24 +21,11 @@ context/**
 docs/adr/**
 ```
 
-Preferred consumer location:
-
-```text
-docs/vendor/design-context/
-```
-
-Fallback locations when the consumer repo does not use `docs/`:
-
-```text
-vendor/design-context/
-third_party/design-context/
-```
-
 The copy should be self-contained for normal agent use. Follow the three [entrypoints listed in its README](README.md#repo-identity-at-a-glance), then load the smallest relevant leaf docs. Consult ADRs only for rationale or trade-offs. Related links and manifest `next_reads` are optional, not a recursive reading list.
 
 ## Do not vendor by default
 
-Do not copy source-repository machinery into consumers unless there is a specific reason:
+These paths are for developing and maintaining the source repository. Leave them out of consumer copies unless there is a specific reason to include them:
 
 ```text
 .git/**
@@ -52,8 +39,6 @@ docs/repository-plan.md
 docs/publication-and-maintenance.md
 *.epub
 ```
-
-Those files are for developing and maintaining this repository, not for applying the context framework in another project.
 
 ## Suggested consumer layout
 
