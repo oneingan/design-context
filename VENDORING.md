@@ -34,15 +34,7 @@ vendor/design-context/
 third_party/design-context/
 ```
 
-The copied pack should remain self-contained for normal agent use. Start agents at:
-
-1. `README.md`
-2. `context/00-map.md`
-3. `context/manifests/project-manifest.yaml`
-4. the smallest relevant leaf docs
-5. ADRs only when rationale or trade-offs matter
-
-Do not recursively follow every related link or manifest `next_reads` entry. Those links are optional navigation hints.
+The copy should be self-contained for normal agent use. Follow the three [entrypoints listed in its README](README.md#repo-identity-at-a-glance), then load the smallest relevant leaf docs. Consult ADRs only for rationale or trade-offs. Related links and manifest `next_reads` are optional, not a recursive reading list.
 
 ## Do not vendor by default
 
@@ -110,8 +102,7 @@ If the consumer repo has a `docs/00-map.md`, point to the vendored framework fro
 - Keep the vendored directory path stable.
 - Preserve `LICENSE` with copied content.
 - Prefer replacing the vendored pack from a known commit or tag over editing it in place.
-- Put consumer-specific adaptations outside the vendored directory.
-- Keep project-specific docs local to the consumer repo and let them override generic guidance when needed.
+- Keep project docs and adaptations in the consumer repo, outside the vendored directory. Project docs take precedence when they conflict with generic guidance.
 - Service templates or reference applications may distribute the pack, but should not make their local overrides look canonical.
 - If a local change should benefit all consumers, upstream it here rather than forking silently.
 

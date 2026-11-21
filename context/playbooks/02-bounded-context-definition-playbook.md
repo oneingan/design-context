@@ -50,12 +50,7 @@ For each term, note whether it is:
 
 ### 4. Define responsibilities and non-responsibilities
 
-A context should make both explicit.
-
-Ask:
-- what decisions belong here?
-- what decisions do not belong here?
-- what rules would be dangerous to let leak in from elsewhere?
+List the decisions that belong here and those that do not. Which outside rules would be unsafe to apply here?
 
 ### 5. Inventory core workflows and invariants
 
@@ -63,12 +58,7 @@ Name the major workflows and the invariants they rely on.
 
 ### 6. Identify external relationships
 
-For each neighboring context or external system, document:
-- relationship type
-- inputs or requests crossing the seam
-- outputs or events crossing the seam
-- translation needs
-- expected failures at the seam
+For each neighboring context or external system, name the relationship type and use the [contract checklist](#contract-checklist) to describe the seam.
 
 ### 7. Describe the change route
 
@@ -83,14 +73,7 @@ Mark unknown dependencies or sequence explicitly instead of inventing a migratio
 
 ### 8. Write the minimal context pack
 
-Create a compact pack with:
-- purpose
-- vocabulary
-- responsibilities
-- workflows
-- invariants
-- relationships and contracts
-- review questions
+The [context card](#context-card-shape) can serve as the overview. Include the seam contracts and [review questions](#review-questions) to complete the [minimal context pack](../principles/03-bounded-contexts-and-boundaries.md#minimal-context-pack).
 
 ## Context card shape
 
@@ -111,9 +94,9 @@ Create a compact pack with:
 ## Contract checklist
 
 For each boundary, answer:
-- what crosses the seam?
+- what comes in (inputs or requests) and what goes out (outputs or events)?
 - what terms are shared?
-- what terms must be translated?
+- what needs translation, including terms with different meanings on either side?
 - what failures can the caller expect?
 - what internal details stay hidden?
 

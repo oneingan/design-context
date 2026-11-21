@@ -18,7 +18,8 @@ cd "$repo_root"
 
 fail=0
 
-for path in LICENSE README.md AGENTS.md VENDORING.md context docs/adr; do
+root_files=(LICENSE README.md AGENTS.md VENDORING.md)
+for path in "${root_files[@]}" context docs/adr; do
   if [ -e "$path" ]; then
     echo "OK   core path exists: $path"
   else
@@ -39,7 +40,7 @@ done
 
 # The default core pack should not rely on source-only maintenance material.
 # These references are allowed only where the vendoring boundary itself explains exclusions.
-source_only_pattern='(^|[^[:alnum:]_./-])((tooling/|CONTRIBUTING\.md|vision\.md|docs/research/|docs/repository-plan\.md|docs/publication-and-maintenance\.md))'
+source_only_pattern='(^|[^[:alnum:]_./-])(tooling/|CONTRIBUTING\.md|vision\.md|docs/research/|docs/repository-plan\.md|docs/publication-and-maintenance\.md)'
 while IFS=: read -r file line rest; do
   case "$file" in
     VENDORING.md|docs/adr/0005-core-context-pack-and-vendoring-boundary.md|context/manifests/project-manifest.yaml)
@@ -57,31 +58,27 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 pack="$tmp/consumer-repo/$preferred_location"
 mkdir -p "$pack/docs"
-cp LICENSE README.md AGENTS.md VENDORING.md "$pack/"
+cp "${root_files[@]}" "$pack/"
 cp -a context "$pack/context"
 cp -a docs/adr "$pack/docs/adr"
 
 (
   cd "$pack"
-  invalid=0
   for manifest in context/manifests/*-manifest.yaml; do
     if ! paths=$(yq -r '.. | select(has("path")?) | .path' "$manifest"); then
       echo "FAIL cannot read copied pack manifest: $manifest" >&2
-      invalid=1
+      fail=1
       continue
     fi
     while IFS= read -r path; do
       if [ -n "$path" ] && [ ! -e "$path" ]; then
         echo "FAIL copied pack manifest references missing path: $manifest -> $path" >&2
-        invalid=1
+        fail=1
       fi
     done <<< "$paths"
   done
-  exit "$invalid"
-) || fail=1
-
-if [ "$fail" -ne 0 ]; then
+  # This status includes failures inherited from the source checks above.
   exit "$fail"
-fi
+) || exit 1
 
 echo "OK   core pack validates in $preferred_location/ layout"

@@ -12,27 +12,21 @@
 
 ### 1. Manifest validation
 
-**Decision:** implement now.
+**Implemented:** [`validate-manifests.sh`](validate-manifests.sh)
 
 Reason:
 - manifests are central to retrieval
 - broken YAML or drift between manifests is easy to introduce
 - validation is cheap and high leverage
 
-Implemented now:
-- `tooling/validate-manifests.sh`
-
 ### 2. Markdown and document-size linting
 
-**Decision:** implement a lightweight version now.
+**Implemented:** [`check-doc-budgets.sh`](check-doc-budgets.sh)
 
 Reason:
 - size budgets are part of the repo's context-window strategy
 - a simple warning-oriented check is enough for early phases
 - heavier markdown linting can wait until style conventions stabilize further
-
-Implemented now:
-- `tooling/check-doc-budgets.sh`
 
 Budget stance:
 - core, ADR, and process docs keep tight limits because they may be loaded during normal work
@@ -45,51 +39,39 @@ Deferred:
 
 ### 3. Core-pack boundary validation
 
-**Decision:** implement a lightweight check now.
+**Implemented:** [`check-core-pack.sh`](check-core-pack.sh)
 
 Reason:
 - manual vendoring is currently the supported consumption path
 - the preferred `docs/vendor/design-context/` layout should stay mechanically testable
 - the core pack should not accidentally depend on source-only machinery
 
-Implemented now:
-- `tooling/check-core-pack.sh`
-
 ### 4. Source-ingestion boundary validation
 
-**Decision:** implement a lightweight check now.
+**Implemented:** [`check-source-ingestion.sh`](check-source-ingestion.sh)
 
 Reason:
 - source EPUBs are ignored local inputs and should not leak into core docs by filename
 - source-only research must remain outside the default core pack
 - the new source-ingestion workflow should stay discoverable from related research notes
 
-Implemented now:
-- `tooling/check-source-ingestion.sh`
-
 ### 5. Map/manifest coverage validation
 
-**Decision:** implement now.
+**Implemented:** [`check-map-manifest-coverage.sh`](check-map-manifest-coverage.sh)
 
 Reason:
 - maps and manifests are the primary retrieval interface
 - broken coverage can make canonical docs hard to find even when YAML syntax is valid
 - the check is cheap and produces deterministic feedback
 
-Implemented now:
-- `tooling/check-map-manifest-coverage.sh`
-
 ### 6. Internal markdown link validation
 
-**Decision:** implement now.
+**Implemented:** [`check-internal-links.sh`](check-internal-links.sh)
 
 Reason:
 - source-only and process docs can drift during refactors
 - broken internal links are cheap to detect and easy for agents to fix
 - heading-anchor checks reduce fragile documentation references
-
-Implemented now:
-- `tooling/check-internal-links.sh`
 
 ### 7. Retrieval helper scripts
 
@@ -133,14 +115,7 @@ If a tool does not clearly reduce retrieval cost, validation risk, or maintenanc
 
 ## Recommended near-term tooling boundary
 
-Good to keep now:
-- manifest validation
-- map/manifest coverage validation
-- internal markdown link validation
-- doc budget warnings
-- core-pack boundary validation
-- source-ingestion boundary validation
-- one command that runs all lightweight checks
+Keep one [local and CI command](README.md#local-validation) for the [lightweight checks](README.md#individual-checks).
 
 Good to defer:
 - full export generators
@@ -149,12 +124,6 @@ Good to defer:
 
 ## Related docs
 
-- `docs/research/context-window-strategy.md`
-- `docs/adr/0002-lightweight-validation-before-agent-exports.md`
-- `docs/adr/0005-core-context-pack-and-vendoring-boundary.md`
-- `tooling/validate-manifests.sh`
-- `tooling/check-doc-budgets.sh`
-- `tooling/check-map-manifest-coverage.sh`
-- `tooling/check-internal-links.sh`
-- `tooling/check-core-pack.sh`
-- `tooling/check-source-ingestion.sh`
+- [Context-window strategy](../docs/research/context-window-strategy.md)
+- [ADR 0002: Lightweight validation before agent exports](../docs/adr/0002-lightweight-validation-before-agent-exports.md)
+- [ADR 0005: Core context pack and vendoring boundary](../docs/adr/0005-core-context-pack-and-vendoring-boundary.md)

@@ -24,10 +24,6 @@ fail_msg() {
   fail=1
 }
 
-ok_msg() {
-  :
-}
-
 require_path() {
   local path="$1"
   local label="$2"
@@ -36,8 +32,6 @@ require_path() {
   fi
   if [ ! -e "$path" ]; then
     fail_msg "$label references missing path: $path"
-  else
-    ok_msg "$label path exists: $path"
   fi
 }
 
@@ -58,8 +52,6 @@ while IFS=$'\t' read -r area_path map manifest; do
   if [ -n "$map" ] && [ "$map" != "null" ]; then
     if ! rg -n --fixed-strings "$map" context/00-map.md >/dev/null; then
       fail_msg "context/00-map.md does not mention area map: $map"
-    else
-      ok_msg "context/00-map.md mentions area map: $map"
     fi
   fi
 done < <(yq -r '.areas[]? | [.path, (.map // ""), (.manifest // "")] | @tsv' "$project_manifest")
@@ -81,16 +73,12 @@ while IFS= read -r -d '' manifest; do
 
     if ! grep -Fqx -- "$path" "$project_docs"; then
       fail_msg "$manifest entry is missing from project canonical_documents: $path"
-    else
-      ok_msg "$manifest entry appears in project canonical_documents: $path"
     fi
 
     if [ -n "$map" ] && [ "$map" != "null" ] && [ -f "$map" ]; then
       base=$(basename "$path")
       if ! rg -n --fixed-strings "$path" "$map" >/dev/null && ! rg -n --fixed-strings "$base" "$map" >/dev/null; then
         fail_msg "$map does not mention manifest entry: $path"
-      else
-        ok_msg "$map mentions manifest entry: $path"
       fi
     fi
   done < <(yq -r '.entries[]?.path' "$manifest")
@@ -113,8 +101,6 @@ for area in principles patterns glossary playbooks review; do
   while IFS= read -r -d '' file; do
     if ! grep -Fqx -- "$file" "$area_entries"; then
       fail_msg "canonical context leaf is not listed in $area_manifest: $file"
-    else
-      ok_msg "canonical context leaf is listed in $area_manifest: $file"
     fi
   done < <(find "context/$area" -maxdepth 1 -type f -name '*.md' ! -name '00-map.md' ! -name 'README.md' -print0 | sort -z)
   rm -f "$area_entries"
