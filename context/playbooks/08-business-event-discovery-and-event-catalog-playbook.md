@@ -80,19 +80,11 @@ Capture:
 
 ### 6. Define the minimum event meaning
 
-For each event, record only what readers need to know first:
-- event name
-- plain-language meaning
-- emitting context
-- trigger or precondition
-- likely consumers
-- contract or translation note, if relevant
+Use the [catalog fields below](#7-build-the-event-catalog). Give each event a plain-language meaning and its trigger or precondition. Add a contract or translation note when relevant.
 
 ### 7. Build the event catalog
 
-Use a compact table.
-
-Recommended shape:
+Use a compact table such as this one:
 
 | Event | Meaning | Emitting context | Trigger | Consumers | Contract notes |
 |---|---|---|---|---|---|

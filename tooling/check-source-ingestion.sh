@@ -1,20 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-missing=0
-for cmd in yq rg; do
-  if ! command -v "$cmd" >/dev/null 2>&1; then
-    echo "error: $cmd is required on PATH for source-ingestion validation" >&2
-    missing=1
-  fi
-done
-if [ "$missing" -ne 0 ]; then
-  echo "hint: nix shell nixpkgs#yq nixpkgs#ripgrep -c ./tooling/check-source-ingestion.sh" >&2
-  exit 1
-fi
-
-repo_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-cd "$repo_root"
+CDPATH= cd -- "$(dirname -- "$0")/.."
+source ./tooling/require-tools.bash
+require_tools source-ingestion yq rg
 
 fail=0
 
@@ -40,7 +29,12 @@ else
   echo "OK   docs/research/** is excluded from the default core pack"
 fi
 
-if yq -r '.consumption.default_pack.include[]' "$project_manifest" | rg '^docs/research' >/dev/null; then
+if ! include_paths=$(yq -er '
+  .consumption.default_pack.include | (arrays // error("expected an include list")) | map(strings) | join("\n")
+' "$project_manifest"); then
+  echo "FAIL $project_manifest: consumption.default_pack.include must be a readable list" >&2
+  fail=1
+elif rg '^docs/research' <<< "$include_paths" >/dev/null; then
   echo "FAIL docs/research appears in the default core pack include list" >&2
   fail=1
 else

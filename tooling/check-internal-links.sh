@@ -1,14 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if ! command -v python3 >/dev/null 2>&1; then
-  echo "error: python3 is required on PATH for internal markdown link validation" >&2
-  echo "hint: nix shell nixpkgs#python3 -c ./tooling/check-internal-links.sh" >&2
-  exit 1
-fi
-
-repo_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-cd "$repo_root"
+CDPATH= cd -- "$(dirname -- "$0")/.."
+source ./tooling/require-tools.bash
+require_tools 'internal markdown link' python3
 
 python3 - <<'PY'
 from __future__ import annotations

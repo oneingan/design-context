@@ -26,7 +26,7 @@ Language is not decoration around the model. It is one of the main ways the mode
 
 ## Model and expressions
 
-Use `domain model` and `model expression` as defined in the framework glossary. No conversation, document, UI, contract, schema, test, codebase, or dataset is the whole model; each expression selects detail for an audience and purpose.
+Use `domain model` and `model expression` as defined in the [framework glossary](../glossary/01-framework-glossary.md#core-terms). No conversation, document, UI, contract, schema, test, codebase, or dataset is the whole model; each expression selects detail for an audience and purpose.
 
 When expressions disagree, do not mechanically force names to match or assume one artifact is correct. Investigate whether the difference is stale wording, deliberate translation across a boundary, an unrecorded model change, or unresolved disagreement. Have domain experts and accountable decision makers settle the intended meaning, then update or explicitly translate the affected expressions.
 
@@ -69,12 +69,7 @@ Over:
 
 ### 4. Keep glossary entries brief and operational
 
-A useful glossary entry should normally include:
-- term
-- short definition
-- scope or bounded context
-- related terms
-- common confusions or anti-terms
+A glossary entry normally uses the [minimum fields for new concepts](#minimum-outputs-for-new-concepts), with common confusions or anti-terms where relevant.
 
 ### 5. Record meaning changes explicitly
 

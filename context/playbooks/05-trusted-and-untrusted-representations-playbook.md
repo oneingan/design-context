@@ -74,11 +74,7 @@ Distinguish:
 
 ### 6. Record the trusted/untrusted flow
 
-Create a short table or note showing:
-- source shape
-- transition rule
-- trusted target shape
-- failure categories
+Trace each source shape to its trusted target in the [output table](#output-shape) or a short note with the same fields.
 
 ## Output shape
 

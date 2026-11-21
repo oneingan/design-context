@@ -35,15 +35,7 @@ If it improves none of those, do not promote it into `context/**` by default.
 
 ### 1. Register the source
 
-Record the source identity and role without importing source text.
-
-Minimum fields:
-- source id
-- title
-- author or origin
-- source type
-- framework role
-- source-only status
+Record the source's identity, type, framework role, and source-only status in the [source inventory entry](#source-inventory-entry). Do not import source text.
 
 ### 2. Create a reading map
 
@@ -63,15 +55,7 @@ Good capability buckets include:
 
 ### 3. Extract source claims
 
-Create small paraphrased claims.
-
-A source claim should include:
-- source id and locator
-- claim in repository language
-- why it matters for `design-context`
-- likely impacted canonical docs
-- confidence and portability
-- explicit non-import note if examples or source-specific language should not be copied
+Use the [source claim fields](#source-claim) for each short paraphrase in repository language. Cite the source ID and locator, note confidence and portability, and flag any examples or source-specific wording that should not be copied.
 
 ### 4. Run source-to-context gap analysis
 
