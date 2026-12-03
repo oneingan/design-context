@@ -261,6 +261,17 @@ Do not import:
 | Primary framework role | Calibrate context engineering, agent-operability, feedback sensors, sandboxing, durability, tooling-edge discipline, and AI cognitive-debt guidance. |
 | Do not import | Radar ring placement as proof, vendor/tool choices as core policy, source prose, screenshots, or fashionable terms without vocabulary review. |
 
+### `thoughtworks-tech-radar-vol35`
+
+| Field | Value |
+|---|---|
+| Title | Thoughtworks Technology Radar, Volume 35, November 2026 |
+| Author/origin | Thoughtworks Technology Advisory Board |
+| Type | Radar / source bundle |
+| Status | source-only; [full-edition review and local checks](source-review-thoughtworks-tech-radar-vol35.md), 2026-12-03 |
+| Primary framework role | Test the vendoring boundary; calibrate review of model changes, agent permissions and data contracts. |
+| Do not import | Ring positions as policy, a mandatory agent runtime, prose-review tools or a data contract format. |
+
 ### `agent-work-proportionality`
 
 | Field | Value |

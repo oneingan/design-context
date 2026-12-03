@@ -1,0 +1,66 @@
+# Source Review: Thoughtworks Technology Radar, vol. 35
+
+Mantendría el núcleo de `design-context`. El volumen 35 refuerza la carga progresiva y la distinción entre aplicar una decisión y tener autoridad para tomarla. El primer arreglo que haría es más concreto: el validador del pack detecta que falta una entrada obligatoria, pero da por bueno un manifiesto que incluye y excluye `tooling/**` a la vez. Hay además dos ajustes útiles en las guías: revisar cambios de significado en la prosa y delimitar qué puede hacer un agente aunque no ejecute código.
+
+## Fuente y alcance
+
+- Fuente primaria: Thoughtworks Technology Advisory Board, [Technology Radar vol. 35, noviembre de 2026 (PDF oficial)](https://www.thoughtworks.com/content/dam/thoughtworks/documents/radar/2026/11/tr_technology_radar_vol_35_en.pdf), enlazado desde la [edición vigente](https://www.thoughtworks.com/radar) el 2026-12-03. SHA-256 del PDF: `903b9aca5d1c4a5933a4343c58d2b8c514c048a2d54d606016670ea74e725517`.
+- Se leyeron las 56 páginas por bloques contiguos, incluidos los cuatro temas (pp. 8–10) y el texto de cada ficha. Se comprobó que los 117 encabezados numerados, con su anillo, aparecen en orden sin saltos fuera de los índices. Los números de abajo son los del PDF; la tabla final cubre las 117 fichas. Ni el PDF ni su extracción forman parte del repo.
+- Comparación: árbol `703b0e2`, posterior a v0.6.2, y [revisión del vol. 34](source-review-thoughtworks-tech-radar-vol34.md). Aquella revisión ya introdujo aislamiento para agentes que ejecutan código, recuperación, distribución mediante aplicaciones de referencia y métricas de colaboración. No son carencias nuevas.
+- Estado: investigación según el [flujo de ingesta](source-ingestion-workflow.md). Los anillos expresan la posición de Thoughtworks. Para cambiar el pack sigue rigiendo el [ADR 0007](../adr/0007-agent-enable-domain-design.md): la recomendación ha de ayudar a modelar, aplicar o revisar decisiones de dominio.
+
+## Qué conservar
+
+| Parte del repo | Contraste con el Radar | Evidencia y límite |
+|---|---|---|
+| [Mapa por tarea](../../context/00-map.md) y [política de verificación §7](../../context/playbooks/11-agent-ready-repository-playbook.md#7-calibrate-validation-without-weakening-acceptance) | La carga progresiva (#5) pasa a *Adopt*. La acumulación de instrucciones (#36) y documentos (#39) sigue siendo un riesgo. | `AGENTS.md` tiene 50 líneas en este árbol. En el [piloto ejecutable de v0.6.2](agent-work-proportionality-second-pass.md#retrieval-and-interpretation), el agente encontró §7 en 3/3 tareas con la ruta nueva, frente a 0/3 antes. Ambos grupos eligieron comprobaciones adecuadas: hay evidencia de descubribilidad, no de ahorro de tiempo. |
+| [Descubrimiento con expertos](../../context/playbooks/01-domain-modeling-playbook.md#frame-collaboration-and-knowledge-provenance) y [contratos §6](../../context/playbooks/10-cross-context-contract-and-anti-corruption-playbook.md#6-add-a-probabilistic-boundary-when-output-can-vary) | Las entrevistas para aclarar intención (#13, *Trial*) y los modelos que devuelven decisiones estructuradas (#62, *Assess*) sirven para trabajos distintos. | La guía ya indica a quién preguntar, cuándo una inferencia sigue abierta y cómo rechazar una clasificación no válida. Ni la respuesta bien formada de un modelo ni una wiki generada confirman qué significa un término. La [contraprueba en un consumidor](source-review-ddd-europe-2026.md#contraprueba-en-gptel-pi) muestra por qué importa seguir una traducción hasta su lector antes de exigir un renombrado global. |
+| [Estados, intención y reconciliación](../../context/playbooks/03-workflow-and-state-modeling-playbook.md#7-model-waiting-authority-and-reconciliation) | Kafka share groups (#47) puede volver a entregar registros y no garantiza orden por partición. Restate y Temporal (#52, #54) permiten reanudar trabajo. | La guía ya distingue reintento de intención nueva y falta de respuesta de fallo confirmado. Reanudar una ejecución no prueba que un cobro externo haya fallado. Mantendría esa regla independiente del transporte y del motor. |
+| [División del trabajo](../../context/patterns/04-agent-work-orchestration-patterns.md#pattern-8-independently-testable-slice) y [evidencia de aceptación](../../context/review/06-agent-operability-checklist.md#observability-and-proof-of-work) | Supervisión por riesgo (#17, *Trial*); medir producción de código o aprobar sin poder juzgar (#41, #42, *Caution*). | El piloto dejó correctamente bloqueada la entrega cuando falló una integración obligatoria. El repo pide medir tiempo hasta aceptación, retrabajo y carga de revisión. Antes de abrir más sesiones en paralelo, comprobaría si alguien puede revisar sus resultados; no deduciría del Radar permiso para fusionar cambios automáticamente. |
+
+## Qué detectan hoy los controles
+
+Ejecuté `./tooling/run-checks.sh` sobre una copia de `git archive 703b0e2` y sobre otras tres copias independientes. Cada variante cambia sólo lo indicado. Se usaron los mismos `yq`, `rg` y `python3`; no se modificaron el pack de trabajo ni las reglas de validación.
+
+| Variante | Salida | Qué demuestra |
+|---|---|---|
+| Árbol sin cambios | 0 | Pasan los seis controles estructurales. |
+| Quitar `LICENSE` de `consumption.default_pack.include` | 1 | El control del pack falla e identifica `LICENSE` como entrada ausente. |
+| Añadir `tooling/**` a `include`, sin tocar `exclude_by_default` | 0 | Una contradicción que afecta a quien use el manifiesto pasa inadvertida. La copia manual de prueba sigue limpia: no se observó una fuga en el pack actual. |
+| En la [tabla de transiciones](../../context/playbooks/03-workflow-and-state-modeling-playbook.md#example-transition-table), cambiar sólo el destino de `response deadline elapsed` de `unknown outcome` a `rejected` | 0 | El ejemplo contradice la regla de pagos del propio documento, pero conserva formato, rutas y presupuesto. Pasar estos controles no certifica el significado. |
+
+## Ajustes propuestos, por orden
+
+1. **Rechazar entradas sobrantes en el pack por defecto** (*tooling gap*; #2, #29). [El script](../../tooling/check-core-pack.sh) comprueba qué entradas obligatorias faltan y después construye el pack con rutas fijas. Comprobaría también la diferencia inversa contra la lista del [ADR 0005](../adr/0005-core-context-pack-and-vendoring-boundary.md). Criterio: el manifiesto vigente pasa; tanto la omisión de `LICENSE` como la inclusión de `tooling/**` fallan y nombran la entrada. No hace falta un exportador ni una herramienta de pruebas de mutación.
+2. **Pedir el antes y el después de una regla que cambia** (*partial gap*; #34 *Assess*, #42 *Caution*). El [principio de evolución](../../context/principles/11-evolving-models-through-change.md#2-trace-the-semantic-ripple-before-the-implementation-ripple) ya traza el impacto. En la [revisión documental](../../context/review/03-documentation-quality-checklist.md#maintainability) falta una pregunta operativa: ¿qué caso se acepta o rechaza ahora, cambió el alcance o quién puede decidirlo? El cambio de una celda de arriba debe salir a revisión; una corrección ortográfica no requiere ese trámite. Un LLM puede señalar diferencias, pero quien conoce la regla decide si son correctas. Vale (#101) puede comprobar redacción, no decidir ese caso.
+3. **Delimitar capacidades, también sin shell** (*partial gap*; #1 y #6 *Adopt*, #22 *Trial*). La [lista de aislamiento](../../context/review/06-agent-operability-checklist.md#isolation-and-safety) nombra a los agentes que ejecutan código; el [playbook §10](../../context/playbooks/11-agent-ready-repository-playbook.md#10-keep-edge-adapters-explicit) ya exige declarar permisos y credenciales. Ampliaría esa pregunta: ¿puede el agente combinar contenido no fiable y datos privados con una salida externa o una escritura de negocio? Ejemplo de aceptación: un asistente puede leer un expediente para resumirlo, pero no enviarlo a un destinatario no autorizado. La restricción se comprueba en el adaptador; una instrucción en el documento no concede permiso. Sin herramienta de aislamiento obligatoria.
+
+**Mantenimiento de CI, fuera del pack.** La ficha #103 (*zizmor*, *Assess*) sí apunta a un archivo concreto. El [workflow de validación](../../.github/workflows/validate.yml) usa `actions/checkout@v6` y `DeterminateSystems/nix-installer-action@v22`, etiquetas mutables, y no declara `permissions`. Fijaría las revisiones por SHA verificado y declararía los permisos mínimos que requiera el trabajo. No se inspeccionó la configuración de la organización: el YAML no demuestra que el token tenga acceso de escritura. No hace falta convertir el escáner en una dependencia del consumidor.
+
+## Qué probar antes de ampliar el núcleo
+
+- **Contratos de productos de datos.** ODCS (#104, *Adopt*) explicita esquema, expectativas de calidad y niveles de servicio. [Contratos §3 y §8](../../context/playbooks/10-cross-context-contract-and-anti-corruption-playbook.md#3-record-the-stable-contract-surface) ya cubre significado, compatibilidad y retrasos. En un consumidor, probaría una pregunta: «¿Todavía podemos prometer existencias si la proyección está atrasada o recibe eventos fuera de orden?». Si cambia una decisión, registrar la garantía, su responsable y la consecuencia de incumplirla. No imponer ODCS a cada evento ni confundir un contrato de intercambio con el modelo interno.
+- **Retirar contexto sin perder decisiones.** El tema de mantener el entorno del agente a escala y las fichas #11, #26 y #44 justifican probar qué instrucción se puede quitar, además de añadir reglas. Repetir una tarea de límites y otra de recuperación con y sin una instrucción, manteniendo el modelo, las herramientas y los criterios de aceptación. Comparar decisiones correctas, evidencia recuperable y retrabajo; para afirmaciones de coste, medir lecturas, caché y coste efectivo. No fijar un modelo, un límite de tokens o un número de subagentes para todos. El tema de modelos alternativos refuerza esa cautela; la infraestructura de la «AI factory» corresponde a quien opera inferencia.
+- **Invariantes difíciles.** Para una regla que dependa de concurrencia o reentrega, una propiedad, una mutación deliberada o una traza de un modelo formal pueden revelar qué caso no observa la prueba actual (#2, #35, #114, #117). Usarlas sólo donde haya una afirmación que comprobar. Ni una especificación formal ni un caso en YAML hacen falta para corregir un enlace.
+
+## Índice de las decisiones de lectura
+
+Cada ficha figura una vez en esta tabla. Agrupar varias por el mismo destino evita convertir la revisión en un segundo catálogo de herramientas.
+
+| Cuadrante | Fichas del PDF | Qué se lleva al repo |
+|---|---|---|
+| Técnicas | 1, 6, 20, 22, 31, 33 | Revisar permisos por capacidad y por flujo; los controles concretos los implementa el consumidor. |
+| Técnicas | 2, 24, 29, 34, 35 | Probar si los controles detectan sus fallos; separar el cambio semántico de la validez estructural. |
+| Técnicas | 3, 13, 14, 17, 21, 23, 41–43, 45 | Conservar el acceso al experto, las tareas independientes y la aceptación por riesgo. La capacidad humana de revisar limita el trabajo simultáneo o sin supervisión. |
+| Técnicas | 5, 8, 11, 12, 18, 25, 26, 36, 39, 44 | Mantener mapas y procedencia. Medir antes de podar, comprimir, indexar en un grafo o dejar que el agente modifique sus propias guías. |
+| Técnicas | 7, 9, 10, 15, 27, 37, 38 | Compartir una versión conocida del pack ya está previsto en [VENDORING](../../VENDORING.md#update-discipline); un catálogo de plugins, un entorno gestionado o una política empresarial son decisiones locales. |
+| Técnicas | 4, 16, 19, 28, 30, 32, 40 | Criptografía, modelos y acceso a telemetría de producción dependen del sistema que se despliega. Este repo no despliega ese sistema. |
+| Plataformas | 47, 52, 54, 62 | Casos para contrastar entrega, reanudación, idempotencia y límites de una clasificación automática. |
+| Plataformas | 46, 48–51, 53, 55–61, 63–67 | Métricas, inferencia, almacenamiento, clientes y protocolos: adaptadores o infraestructura. No requieren cambiar los mapas ni las capas. |
+| Herramientas | 72, 81–84, 87, 101, 103 | Distribución, especificaciones, wikis y análisis de sesiones: opciones locales. Distinguir lint de prosa, revisión de significado y validación del CI. |
+| Herramientas | 76, 86 | Una métrica compartida necesita significado acordado; una restricción obligatoria no es un objetivo a optimizar. Ninguno requiere un producto en el núcleo. |
+| Herramientas | 68–71, 73–75, 77–80, 85, 88–100, 102 | Herramientas de desarrollo, observabilidad, investigación y operación. Que Codex u OpenCode estén en *Adopt* no altera el contrato del agente con el proyecto. |
+| Lenguajes y frameworks | 104, 112, 114, 117 | Contratos de datos y verificación formal: ensayos condicionados al caso. CALM puede describir arquitectura en un consumidor; no sustituye al manifiesto de navegación. |
+| Lenguajes y frameworks | 105–111, 113, 115–116 | Bibliotecas para optimización, agentes, autorización, privacidad, evaluación y UI. Mantener la elección fuera del pack. |
+
+Las propuestas quedan pendientes de decisión. No se ha modificado `context/**`, el manifiesto de distribución, la CI ni ningún ADR.
