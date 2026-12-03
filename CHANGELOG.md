@@ -4,6 +4,18 @@ All notable changes to `design-context` are summarized here.
 
 ## Unreleased
 
+## v0.6.3 — Core Pack Navigation and Validation — 2026-12-03
+
+### Changed
+
+- Linked the README, context map, glossary, and playbooks to the sections that define each rule or field list. The pack layout and manifest schema are unchanged; consumers can update from v0.6.2 without a migration.
+- Recorded the Technology Radar vol. 35 review and DDD Europe 2026 follow-up as research outside the vendored pack.
+
+### Fixed
+
+- The core-pack validator now names missing and unexpected manifest entries. Regression tests cover reordered entries, a missing `LICENSE`, and an unexpected `tooling/**`.
+- The Markdown link checker no longer accepts headings inside fenced code as anchors. The map coverage check now fails if it cannot read the project areas from the manifest.
+
 ## v0.6.2 — Proportionate Agent Verification — 2026-10-19
 
 ### Changed

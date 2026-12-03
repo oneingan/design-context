@@ -25,6 +25,7 @@
 - [x] prepare release `v0.6.0`
 - [x] prepare release `v0.6.1`
 - [x] prepare release `v0.6.2`
+- [x] prepare release `v0.6.3`
 
 ## Changelog
 
