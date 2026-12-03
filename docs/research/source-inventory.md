@@ -296,6 +296,17 @@ Do not import:
 - exploratory measurements as universal speedups or proof that newer models are worse
 - fewer checks as permission to weaken acceptance criteria, safety controls or human judgment
 
+### `talwrn-edwards-alexander`
+
+| Field | Value |
+|---|---|
+| Title | *An accidental blackboard* and *Talwrn: Laying the foundation* |
+| Author/origin | Giles Edwards-Alexander / overwatering.org |
+| Type | Workshop account and follow-up design article |
+| Status | source-only; [exploration closed against v0.6.3](source-review-talwrn.md) without a canonical change |
+| Primary framework role | Calibrate handoffs for cross-context contract changes and distinguish current decisions from evidence for a specific contract version. |
+| Do not import | A mandatory blackboard, transport or tracker; a decision ID scheme in place of ADR history. |
+
 ## Use rules
 
 - Use source ids in research notes and gap analyses.
