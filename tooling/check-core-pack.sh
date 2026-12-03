@@ -19,14 +19,17 @@ done
 
 project_manifest=context/manifests/project-manifest.yaml
 required_includes=$(printf '%s\n' "${root_files[@]}" 'context/**' 'docs/adr/**')
-if ! missing=$(yq -er --arg required "$required_includes" '
-  .consumption.default_pack.include | (arrays // error("expected an include list"))
-  | (($required | split("\n")) - .) | join(", ")
+if ! include_errors=$(yq -er --arg required "$required_includes" '
+  ($required | split("\n")) as $expected
+  | .consumption.default_pack.include | (arrays // error("expected an include list"))
+  | [(($expected - .)[] | "is missing: \(.)"),
+     ((. - $expected)[] | "unexpected entry: \(tojson)")]
+  | join("; ")
 ' "$project_manifest"); then
   echo "FAIL $project_manifest: consumption.default_pack.include must be a readable list" >&2
   fail=1
-elif [ -n "$missing" ]; then
-  echo "FAIL $project_manifest: consumption.default_pack.include is missing: $missing" >&2
+elif [ -n "$include_errors" ]; then
+  echo "FAIL $project_manifest: consumption.default_pack.include $include_errors" >&2
   fail=1
 fi
 

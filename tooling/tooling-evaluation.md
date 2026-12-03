@@ -41,7 +41,7 @@ Deferred:
 
 **Implemented:** [`check-core-pack.sh`](check-core-pack.sh)
 
-The [manual vendoring guide](../VENDORING.md#default-vendored-core-pack) defines what consumers copy and where. The project manifest's `consumption.default_pack.include` must contain each core entry, in any order. The check also looks for references to source-only material and verifies that the manifest `path` entries resolve from the copied pack.
+The [manual vendoring guide](../VENDORING.md#default-vendored-core-pack) defines what consumers copy and where. The project manifest's `consumption.default_pack.include` must contain all and only the core entries, in any order. The check also looks for references to source-only material and verifies that the manifest `path` entries resolve from the copied pack.
 
 ### 4. Source-ingestion boundary validation
 

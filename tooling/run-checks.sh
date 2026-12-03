@@ -10,4 +10,5 @@ require_tools repository yq rg python3
 ./tooling/check-map-manifest-coverage.sh
 ./tooling/check-internal-links.sh
 ./tooling/check-core-pack.sh
+./tooling/test-core-pack-includes.sh
 ./tooling/check-source-ingestion.sh
