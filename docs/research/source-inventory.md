@@ -178,7 +178,7 @@ Do not import:
 | Title | DDD Europe 2026 direct and adjacent source bundle |
 | Author/origin | DDD Europe speakers, conference program, official playlist, speaker material, and clearly separated adjacent publications |
 | Type | Conference source bundle |
-| Local input | Public pages, decks, videos, and subtitles inspected through temporary files only; reviewed on 2026-09-04 |
+| Local input | Public pages, decks, videos, and subtitles in temporary files only; reviewed 2026-09-04 and reopened for four recordings on 2026-12-03 |
 | Status | source-only; partially canonicalized for v0.6.0 through existing glossary, principles, patterns, playbooks, and review docs |
 | Primary framework role | Calibrate living domain modeling, knowledge provenance, honest context maps, probabilistic seams, interaction pivots, distributed uncertainty, and evidence by responsibility and risk. |
 
@@ -190,10 +190,10 @@ High-level relevance:
 - interaction modes and carry-only-conclusions handoffs that remain subordinate to DDD
 - unknown outcomes, idempotent business intention, authority, reconciliation, and claim-shaped evidence
 
-Availability at release preparation:
-- direct recordings and decks used by the review remain listed with their evidence level in `docs/research/source-review-ddd-europe-2026.md`
-- the Eric Evans keynote, Evans/Fowler interview, and other named target recordings not available when the review closed remain pending
-- pending material does not authorize reconstructed claims or delay already supported, bounded changes
+Availability:
+- the [September review](source-review-ddd-europe-2026.md#auditoría-de-disponibilidad) records which materials were available when v0.6.0 was prepared
+- the [December follow-up](source-review-ddd-europe-2026.md#reapertura-2026-12-03) reviews the Evans keynote, Evans/Fowler interview, and recordings of Troy and Bartlett; no canonical changes
+- recordings from Pidvolotska, Milewski, Prakash, and De Wolf were not located in the official channel check; their session content is not inferred from that absence
 
 Do not import:
 - every LLM conversation as a DDD bounded context

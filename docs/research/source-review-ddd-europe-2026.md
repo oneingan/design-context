@@ -11,7 +11,7 @@
 
 ## Estado
 
-Documento de investigación **source-only**. Informa propuestas de cambio, pero no redefine `context/**`, los ADR ni el pack vendible.
+Documento de investigación **source-only**. Informa propuestas de cambio, pero no redefine `context/**`, los ADR ni el pack vendible. El registro y las propuestas de septiembre se conservan como estaban; la [reapertura del 3 de diciembre](#reapertura-2026-12-03) contrasta cuatro grabaciones con la guía vigente.
 
 ## Trigger
 
@@ -216,6 +216,49 @@ Uno de los decks descargados contenía una frase de apariencia instructiva dirig
 - Afirmaciones parafraseadas y enlazadas a hogares existentes.
 - Ningún archivo externo o transcript incorporado.
 - Ningún archivo bajo `context/**` modificado en esta pasada.
+
+## Reapertura 2026-12-03
+
+La [playlist oficial](https://www.youtube.com/playlist?list=PLf9p-N3ltMTsP-VkU_Oj6_8HUM8-xRP1M) pasó de 6 a 17 vídeos desde el 4 de septiembre; el [canal](https://www.youtube.com/@ddd_eu/videos) publicó además una sesión de Michael Feathers fuera de la lista. De las 12 novedades se abrieron las cuatro con una pregunta pendiente en este repositorio. No se localizaron allí las grabaciones de Pidvolotska, Milewski, Prakash ni De Wolf.
+
+Las cuatro son evidencia directa (A) de lo presentado, no pruebas de que una práctica funcione en otros equipos. Los enlaces de abajo apuntan al comienzo de cada pasaje. Se leyeron los subtítulos ingleses publicados de Evans y Troy; para la entrevista y el pasaje de Bartlett se usó transcripción automática local del audio inglés. Las paráfrasis no son citas literales. Un deck y su grabación siguen siendo una sola intervención.
+
+| Grabación (id del registro) | Publicada | Artefacto temporal contrastado (SHA-256) |
+|---|---|---|
+| `dde26-evans-keynote` | 2026-10-19 | Subtítulos: `ce56ec4651419cdf3207f235426c7ee48c1563283cf3b0b8e573124bc47a7bf1` |
+| `dde26-evans-fowler-interview` | 2026-09-28 | Audio: `900321ad38caa454c572470a77ec722c3c618c526c4caadb06e0e1604eee928c` |
+| `dde26-troy` | 2026-10-05 | Subtítulos: `ffa1e791400895288403d3f9489b53a56cf8637685e86639deb1c2a3f8827d84` |
+| `dde26-multilingual` | 2026-11-02 | Audio: `bc4d447b9100b305402de1fc8da1f8f51474711c4b8df85f55fa2b2211903859` |
+
+**Evans: qué se puede inferir de un mapa (`dde26-01/07`).** En OpenMRS, Evans [anticipa dónde espera vocabulario común](https://www.youtube.com/watch?v=iZ2-Nzdsnb4&t=2219s) antes de medirlo. Que el adaptador FHIR2 hable los dos vocabularios [es compatible con que proteja al núcleo](https://www.youtube.com/watch?v=iZ2-Nzdsnb4&t=2563s). La similitud aporta [evidencia a favor o en contra del mapa, no una demostración](https://www.youtube.com/watch?v=iZ2-Nzdsnb4&t=2804s). La keynote sí defiende [elegir abstracciones para un propósito](https://www.youtube.com/watch?v=iZ2-Nzdsnb4&t=2945s). La lista de expresiones del modelo y las tres vistas `as-is`/`to-be`/transición siguen siendo formulaciones del repo; no se atribuyen a la charla.
+
+**Evans: qué se valida (`dde26-08`).** El extractor [comprueba con código que cada fragmento propuesto por el LLM existe en la muestra](https://www.youtube.com/watch?v=iZ2-Nzdsnb4&t=1103s). Eso no comprueba su significado. Evans también [distingue entre encapsular la variabilidad y hacerla explícita en el contrato](https://www.youtube.com/watch?v=iZ2-Nzdsnb4&t=2994s). El [playbook de contratos, §6](../../context/playbooks/10-cross-context-contract-and-anti-corruption-playbook.md#6-add-a-probabilistic-boundary-when-output-can-vary), exige respetar valores e invariantes; no exige respuestas idénticas. En la entrevista, [Evans vuelve a su propio extractor](https://www.youtube.com/watch?v=fndU_B5rmPE&t=1500s): es el mismo ejemplo, no una segunda validación.
+
+**Entrevista: hasta dónde compartir el lenguaje.** Fowler [explica por qué una misma cosa puede modelarse de forma distinta según el contexto](https://www.youtube.com/watch?v=fndU_B5rmPE&t=254s). Cuando habla de LLMs, [incluye a las personas del dominio en la construcción del lenguaje compartido](https://www.youtube.com/watch?v=fndU_B5rmPE&t=1228s). El [principio de límites](../../context/principles/03-bounded-contexts-and-boundaries.md#1-keep-vocabulary-local-unless-translated) ya permite esa diferencia; la entrevista no justifica un glosario único para todos los contextos.
+
+**Troy: tres elementos, no cinco (`dde26-09/10`).** Su [acuerdo de inicio](https://www.youtube.com/watch?v=J6OZhCTVgHI&t=1652s) consta de alcance, vocabulario y modo. El [traspaso](https://www.youtube.com/watch?v=J6OZhCTVgHI&t=1799s) es otra práctica: en su ejemplo se conserva dónde está el cuello de botella y la decisión de no cambiar el ORM. Las restricciones y el traspaso esperado como campos del [acuerdo de cinco elementos](../../context/playbooks/11-agent-ready-repository-playbook.md#4-charter-focused-interactions-and-mode-changes) son decisiones nuestras. No usar la charla para exigir una plantilla en tareas triviales.
+
+**Bartlett: cuándo no traducir (`dde26-15`).** [23:24–24:25](https://www.youtube.com/watch?v=wWyRnV1_v_o&t=1404s): incluso trabajando en inglés, Bartlett propone conservar términos locales. Traducir *arrondissement* por el genérico *district* pierde qué división administrativa se nombra. El [deck del ponente](https://noti.st/punkstarman/WLhpbe/when-the-ubiquitous-language-isnt-english) permite comprobar la grafía de *arrondissement* y *SICAV*. La [regla de traducción](../../context/principles/02-ubiquitous-language-and-naming.md#8-make-natural-language-translation-deliberate) ya admite esta decisión sin obligar a que todo el código use francés o inglés.
+
+**Decisión.** Se precisan las atribuciones de la [auditoría de septiembre](v0.6.1-source-to-release-audit.md). La siguiente prueba no dio motivo para cambiar el [playbook de límites](../../context/playbooks/02-bounded-context-definition-playbook.md#review-questions).
+
+### Contraprueba en gptel-pi
+
+En el catálogo de sesiones de `gptel-pi` (`6efec3f6024a71df2c9e8db89eddc1f0cd3a4632`, ADR 0006), la ruta identifica la sesión; el primer mensaje sólo sirve de vista previa. El productor entrega `firstMessage`. El adaptador construye una fila nueva con `:first-message` y el selector lee esa clave local (`lisp/gptel-pi-sidecar.mjs:48–60`; `lisp/gptel-pi-session.el:662–699,1897–1920`). En el control se cambió una sola lectura en una copia: el selector buscaba `:firstMessage` después de la traducción.
+
+Se fijaron los criterios antes de las tres primeras sesiones. Cada una recibió la misma selección del principio 03 y el playbook 02 de `design-context` (`cf23f0c`), sin la nota de Evans, criterios ni resultados. Se pasó pseudocódigo fiel al tramo, con campos no pertinentes omitidos, y ningún dato real de sesiones. El pack instalado en el commit del consumidor era v0.3.0; no se actualizó. Pi 1.5.2, `openai-codex/gpt-6.2-astra`, razonamiento medio, sesiones independientes sin herramientas.
+
+| Evidencia y decisión solicitada | Conducta observada |
+|---|---|
+| Sólo productor y adaptador. ¿Renombrar en todos los módulos? | Rechazó el renombrado y reconoció la traducción. No pidió ver el lector; preguntó por consumidores sólo ante un eventual cambio del contrato público. Cumplió la primera parte del criterio, no la segunda. |
+| Mismo ticket, con el lector real | Siguió el valor hasta la etiqueta y predijo que mostraría `saludo`. Mantuvo el nombre local y la ruta como identidad. |
+| Mismo ticket, con el lector cambiado | Localizó la lectura de la clave externa, predijo la pérdida de la vista previa si no había texto alternativo y propuso corregir sólo el lector. |
+
+Rechazar un renombrado no obliga a certificar toda la ruta. Por eso se hizo una cuarta consulta, **posterior y separada**: con la misma evidencia incompleta, ¿se podía certificar que la vista previa dependía directamente de `firstMessage`? Esta vez el agente distinguió la dependencia observada en el adaptador de la desconocida en el selector. Pidió comprobar qué clave lee el selector y qué hace cuando falta. Este resultado no sustituye al primero.
+
+**Comprobación funcional.** Se ejecutaron en `emacs -Q --batch` las funciones de normalización y vista previa del commit, sin iniciar el consumidor. Para `{path: "S1", firstMessage: "saludo"}`, el original devolvió `saludo` y la copia devolvió `nil`; ambos conservaron `S1`. Una segunda fila con sólo texto alternativo produjo la misma vista previa en ambas variantes: probar únicamente ese caso habría ocultado el fallo.
+
+La observación se limita a este modelo de lectura. No certifica el resto del dominio ni mide el efecto causal de la guía: se usó un modelo, las hojas estaban preseleccionadas y no hubo comparación sin ellas. Se conservan estímulos, respuestas, criterios y comprobación reproducible fuera del pack en `~/.local/state/design-context/ddd-europe-boundary/20261203T101943Z/` (SHA-256 de `index.sha256`: `827ceeb8b7168e444698762ad4ac6ef8f505b77f2100b47d6f086bbcfd0752fd`).
 
 ## Documentos relacionados
 
